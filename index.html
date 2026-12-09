@@ -63,7 +63,7 @@
   </script>
 </head>
 <body class="bg-canvas-50 text-canvas-900 antialiased selection:bg-navy-100 selection:text-navy-700 min-h-screen flex flex-col">
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 pb-6 flex-1">
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 pb-6 flex-1">
     
     <!-- Header Dashboard -->
     <header class="pb-6 mb-8 border-b border-canvas-200">
@@ -80,7 +80,7 @@
             Progres Studi Mahasiswa Magister Peternakan Universitas Diponegoro
           </h1>
           <p class="text-sm sm:text-[15px] text-navy-600/90 italic mt-2">
-            "Setiap langkah kecil dalam penelitian hari ini adalah pijakan menuju kontribusi nyata bagi kemajuan ilmu peternakan dan masyarakat."
+            "The summit of pleasure is the elimination of all that gives pain" ~Epicurus
           </p>
         </div>
       </div>
@@ -141,7 +141,7 @@
       </div>
     </section>
 
-    <!-- Bagian 3: Tabel Detail Mahasiswa -->
+    <!-- Bagian 3: Tabel Detail & Rencana Mahasiswa -->
     <section aria-labelledby="heading-tabel">
       <div class="bg-white border border-canvas-200 rounded-2xl shadow-2xs overflow-hidden">
         <!-- Toolbar Tabel -->
@@ -166,7 +166,7 @@
               <input
                 id="searchInput"
                 type="search"
-                placeholder="Cari nama, NIM, dosen, tahap..."
+                placeholder="Cari nama, NIM, dosen, rencana..."
                 aria-label="Cari mahasiswa"
                 class="w-full px-3.5 py-2 text-sm rounded-xl border border-canvas-200 bg-canvas-50 text-canvas-900 placeholder-canvas-500 focus:outline-none focus:bg-white focus:border-navy-600 transition-colors"
               />
@@ -184,7 +184,7 @@
             </thead>
             <tbody id="tableBody" class="divide-y divide-canvas-100">
               <tr>
-                <td colspan="8" class="px-6 py-10 text-center text-sm text-canvas-500">
+                <td colspan="9" class="px-6 py-10 text-center text-sm text-canvas-500">
                   Mengambil data terbaru dari spreadsheet...
                 </td>
               </tr>
@@ -292,6 +292,51 @@
       return "";
     }
 
+    // Menyusun ringkasan rencana ke depan per mahasiswa dari kolom rencana yang belum terlaksana
+    function buildUpcomingPlans(item) {
+      const plans = [];
+      const isBelum = (status) => String(status || "").trim().toLowerCase() !== "sudah";
+
+      if (isBelum(item.kolokium) && item.rencanaKolokium) {
+        plans.push({ label: "Kolokium", detail: item.rencanaKolokium });
+      }
+      if (isBelum(item.semhas) && item.rencanaSemhas) {
+        plans.push({ label: "Semhas", detail: item.rencanaSemhas });
+      }
+      if (isBelum(item.publikasi) && item.rencanaPublikasi) {
+        plans.push({ label: "Publikasi", detail: item.rencanaPublikasi });
+      }
+      if (isBelum(item.sidang) && item.rencanaSidang) {
+        plans.push({ label: "Sidang Tesis", detail: item.rencanaSidang });
+      }
+      if (item.rencanaTesis) {
+        plans.push({ label: "Rencana Tesis", detail: item.rencanaTesis });
+      }
+      return plans;
+    }
+
+    // Merender daftar rencana ke depan dalam sel tabel
+    function renderPlanCell(item) {
+      const plans = buildUpcomingPlans(item);
+      if (!plans.length) {
+        return '<span class="text-xs text-canvas-500 italic">Belum ada rencana tercatat</span>';
+      }
+      return `
+        <ul class="space-y-1 text-xs leading-relaxed">
+          ${plans
+            .map(
+              (p) => `
+                <li class="text-canvas-700">
+                  <span class="font-semibold text-navy-700">${escapeHtml(p.label)}:</span>
+                  <span>${escapeHtml(p.detail)}</span>
+                </li>
+              `
+            )
+            .join("")}
+        </ul>
+      `;
+    }
+
     // Menampilkan atau menyembunyikan pesan status/error
     function setNotice(message) {
       const box = document.getElementById("noticeBox");
@@ -337,7 +382,7 @@
             const get = createRowAccessor(raw);
             const nim = get("NIM");
             const smtRaw = parseInt(get("Semester Berjalan", "Semester"), 10);
-            return {
+            const item = {
               nim,
               nama: get("Nama Mahasiswa", "Nama"),
               tahunMasuk: extractCohortYear(nim),
@@ -350,8 +395,17 @@
               publikasi: get("Publikasi"),
               sidang: get("Sidang Tesis"),
               ketercapaian: get("Ketercapaian") || "Belum Ada",
-              langkah: get("Langkah Selanjutnya") || "-"
+              langkah: get("Langkah Selanjutnya") || "-",
+              rencanaKolokium: get("Rencana Kolokium"),
+              rencanaSemhas: get("Rencana Semhas"),
+              rencanaPublikasi: get("Rencana Publikasi"),
+              rencanaSidang: get("Rencana Sidang Tesis"),
+              rencanaTesis: get("Rencana Tesis")
             };
+            item.rencanaText = buildUpcomingPlans(item)
+              .map((p) => `${p.label} ${p.detail}`)
+              .join(" ");
+            return item;
           })
           .filter((item) => item.nim !== "" && item.nama !== "");
 
@@ -369,7 +423,7 @@
           : `Terjadi kendala saat mengambil CSV (${err.message}).`;
         setNotice(`${reason} Silakan klik "Muat Ulang" beberapa saat lagi.`);
         document.getElementById("tableBody").innerHTML =
-          '<tr><td colspan="8" class="px-6 py-10 text-center text-sm text-canvas-500">Data belum dapat ditampilkan.</td></tr>';
+          '<tr><td colspan="9" class="px-6 py-10 text-center text-sm text-canvas-500">Data belum dapat ditampilkan.</td></tr>';
       } finally {
         reloadBtn.disabled = false;
         reloadBtn.classList.remove("opacity-60");
@@ -480,7 +534,7 @@
         const matchCohort = !state.cohort || r.tahunMasuk === state.cohort;
         const matchQuery =
           !q ||
-          `${r.nim} ${r.nama} ${r.tahunMasuk} ${r.p1} ${r.p2} ${r.ketercapaian} ${r.langkah}`
+          `${r.nim} ${r.nama} ${r.tahunMasuk} ${r.p1} ${r.p2} ${r.ketercapaian} ${r.langkah} ${r.rencanaText}`
             .toLowerCase()
             .includes(q);
         return matchLecturer && matchPhase && matchCohort && matchQuery;
@@ -504,7 +558,8 @@
           <th class="px-4 py-3">Semester</th>
           <th class="px-4 py-3">Tenggat Normal</th>
           <th class="px-4 py-3">Ketercapaian</th>
-          <th class="px-4 sm:px-6 py-3">Langkah Selanjutnya</th>
+          <th class="px-4 py-3">Langkah Selanjutnya</th>
+          <th class="px-4 sm:px-6 py-3 min-w-[240px]">Rencana ke Depan</th>
         `
         : `
           <th class="px-4 sm:px-6 py-3">NIM</th>
@@ -514,12 +569,13 @@
           <th class="px-4 py-3">Semester</th>
           <th class="px-4 py-3">Tenggat Normal</th>
           <th class="px-4 py-3">Ketercapaian</th>
-          <th class="px-4 sm:px-6 py-3">Langkah Selanjutnya</th>
+          <th class="px-4 py-3">Langkah Selanjutnya</th>
+          <th class="px-4 sm:px-6 py-3 min-w-[240px]">Rencana ke Depan</th>
         `;
 
       if (!filtered.length) {
         tbody.innerHTML =
-          '<tr><td colspan="8" class="px-6 py-10 text-center text-sm text-canvas-500">Tidak ada data mahasiswa yang sesuai dengan filter saat ini.</td></tr>';
+          '<tr><td colspan="9" class="px-6 py-10 text-center text-sm text-canvas-500">Tidak ada data mahasiswa yang sesuai dengan filter saat ini.</td></tr>';
         return;
       }
 
@@ -542,19 +598,20 @@
                 ? '<span class="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-navy-50 text-navy-700 border border-navy-100">Pembimbing 1</span>'
                 : '<span class="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-canvas-100 text-canvas-600">Pembimbing 2</span>';
               const companion = isP1 ? r.p2 || "-" : r.p1 || "-";
-              return `<td class="px-4 py-3.5 whitespace-nowrap">${roleBadge}</td><td class="px-4 py-3.5 text-canvas-600">${escapeHtml(companion)}</td>`;
+              return `<td class="px-4 py-3.5 whitespace-nowrap align-top">${roleBadge}</td><td class="px-4 py-3.5 text-canvas-600 align-top">${escapeHtml(companion)}</td>`;
             })()
-          : `<td class="px-4 py-3.5 text-canvas-800">${escapeHtml(r.p1 || "-")}</td><td class="px-4 py-3.5 text-canvas-600">${escapeHtml(r.p2 || "-")}</td>`;
+          : `<td class="px-4 py-3.5 text-canvas-800 align-top">${escapeHtml(r.p1 || "-")}</td><td class="px-4 py-3.5 text-canvas-600 align-top">${escapeHtml(r.p2 || "-")}</td>`;
 
         return `
           <tr class="hover:bg-navy-50/40 transition-colors">
-            <td class="px-4 sm:px-6 py-3.5 font-mono text-xs text-canvas-500 whitespace-nowrap">${escapeHtml(r.nim)}</td>
-            <td class="px-4 py-3.5 font-medium text-canvas-900 whitespace-nowrap">${escapeHtml(r.nama)}</td>
+            <td class="px-4 sm:px-6 py-3.5 font-mono text-xs text-canvas-500 whitespace-nowrap align-top">${escapeHtml(r.nim)}</td>
+            <td class="px-4 py-3.5 font-medium text-canvas-900 whitespace-nowrap align-top">${escapeHtml(r.nama)}</td>
             ${lecturerCells}
-            <td class="px-4 py-3.5 whitespace-nowrap text-canvas-800">Smt ${escapeHtml(r.semester)}${semesterBadge}</td>
-            <td class="px-4 py-3.5 whitespace-nowrap text-canvas-600">${escapeHtml(r.tenggat)}</td>
-            <td class="px-4 py-3.5 text-canvas-600">${escapeHtml(r.ketercapaian)}</td>
-            <td class="px-4 sm:px-6 py-3.5 whitespace-nowrap">${stepBadge}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-canvas-800 align-top">Smt ${escapeHtml(r.semester)}${semesterBadge}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-canvas-600 align-top">${escapeHtml(r.tenggat)}</td>
+            <td class="px-4 py-3.5 text-canvas-600 align-top">${escapeHtml(r.ketercapaian)}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap align-top">${stepBadge}</td>
+            <td class="px-4 sm:px-6 py-3.5 align-top">${renderPlanCell(r)}</td>
           </tr>
         `;
       }).join("");
