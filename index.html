@@ -1,573 +1,7 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Progres Studi Mahasiswa Magister Peternakan Universitas Diponegoro</title>
-  <!-- Google Font: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- PapaParse untuk parsing CSV yang tangguh -->
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            /* Palet biru navy selaras logo UNDIP (#000055) */
-            navy: {
-              50: '#f2f5fb',
-              100: '#e3eaf6',
-              200: '#c7d5ed',
-              300: '#9cb4de',
-              500: '#35508c',
-              600: '#1f366d',
-              700: '#142654',
-              800: '#0a163d',
-              900: '#050c24',
-            },
-            canvas: {
-              50: '#f6f8fc',
-              100: '#edf1f7',
-              200: '#dfe5f0',
-              300: '#cbd4e4',
-              500: '#647087',
-              600: '#49546b',
-              700: '#333e54',
-              800: '#1e2638',
-              900: '#111726',
-            },
-            sage: {
-              50: '#eef8f3',
-              100: '#d4eee0',
-              600: '#1f7a53',
-              700: '#1b5e40',
-            },
-            amberSoft: {
-              50: '#fef8eb',
-              100: '#fae8c3',
-              600: '#b7791f',
-              700: '#7a4f13',
-            },
-            roseSoft: {
-              50: '#fdf2f2',
-              100: '#f8d7d7',
-              600: '#c53030',
-              700: '#8a2525',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    /* Haluskan scrollbar tabel */
-    .custom-scroll::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f4f9;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd4e4;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #9cb4de;
-    }
-
-    /* Gaya Khusus Cetak (Print / Simpan PDF) */
-    @page {
-      size: A4 landscape;
-      margin: 12mm;
-    }
-
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #111726 !important;
-        font-size: 10pt !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .print-only {
-        display: block !important;
-      }
-
-      .print-container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .print-card {
-        border: none !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        overflow: visible !important;
-      }
-
-      .print-table-wrap {
-        overflow: visible !important;
-      }
-
-      table.print-table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-        font-size: 8.5pt !important;
-      }
-
-      table.print-table thead {
-        display: table-header-group !important;
-      }
-
-      table.print-table tr {
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-      }
-
-      table.print-table th,
-      table.print-table td {
-        border: 1px solid #cbd4e4 !important;
-        padding: 5px 7px !important;
-        white-space: normal !important;
-        vertical-align: top !important;
-      }
-
-      table.print-table th {
-        background-color: #e3eaf6 !important;
-        color: #0a163d !important;
-        font-weight: 700 !important;
-      }
-    }
-  </style>
-</head>
-<body class="bg-canvas-50 text-canvas-900 antialiased selection:bg-navy-100 selection:text-navy-700 min-h-screen flex flex-col">
-  <!-- Dekorasi Garis Aksen Atas -->
-  <div class="no-print h-1.5 w-full bg-gradient-to-r from-navy-900 via-navy-600 to-amber-500"></div>
-
-  <div class="print-container max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-6 flex-1">
-
-    <!-- KOP KHUSUS CETAK (Hanya muncul saat Print / Export PDF) -->
-    <div class="print-only hidden mb-5 pb-3 border-b-2 border-navy-800">
-      <div class="flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <img
-            src="assets/logo-magpet.png"
-            alt="Logo Magister Peternakan UNDIP"
-            class="h-12 w-auto object-contain"
-          />
-          <div>
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-navy-600">
-              Fakultas Peternakan dan Pertanian · Universitas Diponegoro
-            </p>
-            <h1 class="text-base font-bold text-navy-900 leading-tight">
-              Laporan Progres Studi Mahasiswa Magister Peternakan
-            </h1>
-          </div>
-        </div>
-        <div class="text-right text-[10px] text-canvas-600 leading-relaxed">
-          <div id="printTimestamp">Dicetak: -</div>
-          <div id="printCount" class="font-semibold text-navy-800">Jumlah data: 0 mahasiswa</div>
-        </div>
-      </div>
-      <div class="mt-2.5 pt-2 border-t border-canvas-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-canvas-700">
-        <div>
-          <span class="font-semibold text-navy-800">Filter Aktif:</span>
-          <span id="printFilterSummary">Semua Mahasiswa</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Header Dashboard (Tampilan Layar) -->
-    <header class="no-print relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white p-6 sm:p-8 mb-7 shadow-lg shadow-navy-900/10">
-      <!-- Ornamen Latar Lembut -->
-      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-navy-500/25 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
-
-      <div class="relative flex flex-col items-center text-center gap-4">
-        <div class="bg-white/95 backdrop-blur-sm border border-white/40 rounded-2xl px-5 py-2.5 shadow-md">
-          <img
-            src="assets/logo-magpet.png"
-            alt="Logo Magister Peternakan Universitas Diponegoro, Bermartabat dan Bermanfaat, Diktisaintek Berdampak"
-            class="h-10 sm:h-12 w-auto object-contain mx-auto"
-          />
-        </div>
-        <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/10 text-navy-100 border border-white/15 mb-2.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Dashboard Pemantauan Akademik
-          </span>
-          <h1 class="font-display text-xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
-            Progres Studi Mahasiswa Magister Peternakan Universitas Diponegoro
-          </h1>
-          <p class="text-xs sm:text-sm text-navy-200/90 italic mt-2">
-            "The summit of pleasure is the elimination of all that gives pain" ~Epicurus
-          </p>
-        </div>
-      </div>
-
-      <div class="relative mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-center sm:justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs text-navy-100">
-          <svg class="w-4 h-4 text-navy-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span id="syncStatus">Menyiapkan data...</span>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button
-            id="resetBtn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-all cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            Reset Filter
-          </button>
-          <button
-            id="reloadBtn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white text-navy-800 hover:bg-navy-50 transition-all shadow-sm cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Muat Ulang
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Kotak Notifikasi Error / Peringatan -->
-    <div
-      id="noticeBox"
-      role="alert"
-      class="no-print hidden mb-6 p-4 rounded-2xl bg-roseSoft-50 border border-roseSoft-100 text-roseSoft-700 text-sm flex items-start gap-2.5"
-    ></div>
-
-    <!-- Ringkasan Statistik Cepat (KPI) -->
-    <section class="no-print mb-7" aria-label="Ringkasan statistik">
-      <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <!-- Dirender via JS -->
-      </div>
-    </section>
-
-    <!-- Bagian 1: Fase Berikutnya -->
-    <section class="no-print mb-7" aria-labelledby="heading-fase">
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="heading-fase" class="text-xs font-bold uppercase tracking-wider text-navy-700 flex items-center gap-2">
-          <span class="w-1.5 h-4 rounded-full bg-navy-600 inline-block"></span>
-          Fase Berikutnya
-        </h2>
-        <span class="text-xs text-canvas-500 hidden sm:inline">Klik kartu untuk menyaring mahasiswa</span>
-      </div>
-      <div id="phaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <!-- Kartu fase dirender melalui JavaScript -->
-      </div>
-    </section>
-
-    <!-- Bagian 2: Bimbingan per Dosen + Grafik Beban Lipat (P1 vs P2) -->
-    <section class="no-print mb-7" aria-labelledby="heading-dosen">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 id="heading-dosen" class="text-xs font-bold uppercase tracking-wider text-navy-700 flex items-center gap-2">
-          <span class="w-1.5 h-4 rounded-full bg-navy-600 inline-block"></span>
-          Bimbingan per Dosen
-        </h2>
-        <div class="flex items-center gap-3">
-          <span id="lecturerStats" class="text-xs font-medium text-canvas-500">Pilih nama dosen untuk melihat peran bimbingan</span>
-          <button
-            id="toggleChartBtn"
-            type="button"
-            aria-expanded="false"
-            aria-controls="lecturerChartPanel"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-navy-200 bg-white text-navy-700 hover:bg-navy-50 transition-all shadow-xs cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-navy-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            <span id="toggleChartLabel">Grafik Beban (P1 vs P2)</span>
-            <svg id="toggleChartChevron" class="w-3.5 h-3.5 text-navy-500 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white border border-canvas-200/90 rounded-2xl shadow-sm overflow-hidden">
-        <!-- Chip Dosen -->
-        <div class="p-4 sm:p-5">
-          <div id="lecturerChips" class="flex flex-wrap gap-2">
-            <span class="text-xs text-canvas-500">Memuat daftar dosen...</span>
-          </div>
-        </div>
-
-        <!-- Panel Grafik Beban Bimbingan (Bisa Dilipat) -->
-        <div id="lecturerChartPanel" class="hidden border-t border-canvas-200 bg-canvas-50/60 p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <h3 class="text-xs sm:text-sm font-bold text-navy-800">
-                Distribusi Beban Bimbingan Dosen (Pembimbing 1 vs Pembimbing 2)
-              </h3>
-              <p id="chartScopeNote" class="text-[11px] text-canvas-500 mt-0.5">
-                Klik nama dosen pada grafik untuk menyaring tabel mahasiswa.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-              <!-- Legenda -->
-              <div class="flex items-center gap-3 text-[11px] font-medium text-canvas-700 bg-white px-3 py-1.5 rounded-xl border border-canvas-200">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-navy-700"></span>
-                  Pembimbing 1
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>
-                  Pembimbing 2
-                </span>
-              </div>
-              <!-- Tombol Urutkan Grafik -->
-              <div class="inline-flex rounded-xl border border-canvas-200 bg-white p-0.5 text-[11px] font-medium">
-                <button
-                  type="button"
-                  data-chart-sort="total"
-                  class="chart-sort-btn px-2.5 py-1 rounded-lg bg-navy-700 text-white transition-colors cursor-pointer"
-                >
-                  Terbanyak
-                </button>
-                <button
-                  type="button"
-                  data-chart-sort="name"
-                  class="chart-sort-btn px-2.5 py-1 rounded-lg text-canvas-600 hover:text-navy-700 transition-colors cursor-pointer"
-                >
-                  A–Z
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="lecturerChartBody" class="space-y-2.5 max-h-80 overflow-y-auto custom-scroll pr-1">
-            <!-- Grafik batang dirender lewat JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bagian 3: Tabel Detail & Rencana Mahasiswa -->
-    <section aria-labelledby="heading-tabel">
-      <div class="print-card bg-white border border-canvas-200/90 rounded-2xl shadow-sm overflow-hidden">
-        <!-- Toolbar Tabel -->
-        <div class="no-print px-4 sm:px-6 py-4 border-b border-canvas-200 bg-gradient-to-r from-white to-canvas-50/70 space-y-3">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div>
-              <h2 id="tableCaption" class="text-sm sm:text-base font-bold text-navy-800">
-                Semua Mahasiswa
-              </h2>
-              <p class="text-xs text-canvas-500 mt-0.5">
-                Klik baris mahasiswa untuk melihat detail &amp; menyalin ringkasan WhatsApp, atau cetak hasil tabel.
-              </p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
-              <!-- Filter Angkatan -->
-              <select
-                id="cohortFilter"
-                aria-label="Filter tahun masuk"
-                class="px-3.5 py-2 text-sm rounded-xl border border-canvas-200 bg-white text-canvas-800 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-600 transition-all cursor-pointer"
-              >
-                <option value="">Semua Tahun Masuk</option>
-                <option value="2022">Angkatan 2022</option>
-                <option value="2023">Angkatan 2023</option>
-                <option value="2024">Angkatan 2024</option>
-                <option value="2025">Angkatan 2025</option>
-                <option value="2026">Angkatan 2026</option>
-              </select>
-
-              <!-- Kotak Pencarian -->
-              <div class="relative w-full sm:w-72">
-                <svg class="w-4 h-4 text-canvas-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-                <input
-                  id="searchInput"
-                  type="search"
-                  placeholder="Cari nama, NIM, dosen, rencana..."
-                  aria-label="Cari mahasiswa"
-                  class="w-full pl-10 pr-3.5 py-2 text-sm rounded-xl border border-canvas-200 bg-white text-canvas-900 placeholder-canvas-500 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-600 transition-all"
-                />
-              </div>
-
-              <!-- Tombol Cetak Hasil Pencarian -->
-              <button
-                id="printBtn"
-                type="button"
-                class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-navy-700 text-white hover:bg-navy-800 active:scale-[0.99] transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
-              >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                <span>Cetak Hasil</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Baris Pill Filter Aktif -->
-          <div id="activeFiltersBar" class="hidden flex-wrap items-center gap-2 pt-1"></div>
-        </div>
-
-        <!-- Wrapper Tabel Responsif -->
-        <div class="print-table-wrap custom-scroll overflow-x-auto">
-          <table class="print-table w-full text-left border-collapse text-sm">
-            <thead>
-              <tr id="tableHead" class="bg-navy-50/90 border-b border-canvas-200 text-xs font-bold uppercase tracking-wider text-navy-700">
-                <!-- Header tabel dinamis -->
-              </tr>
-            </thead>
-            <tbody id="tableBody" class="divide-y divide-canvas-100">
-              <tr>
-                <td colspan="11" class="px-6 py-12 text-center text-sm text-canvas-500">
-                  Mengambil data terbaru dari spreadsheet...
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Catatan Kaki Khusus Cetak -->
-    <div class="print-only hidden mt-4 pt-2 border-t border-canvas-200 flex items-center justify-between text-[9px] text-canvas-500">
-      <span>Program Studi Magister Peternakan · Fakultas Peternakan dan Pertanian · Universitas Diponegoro</span>
-      <span>Dokumen ini dicetak secara otomatis dari Dashboard Progres Studi</span>
-    </div>
-
-  </div>
-
-  <!-- MODAL POP-UP DETAIL MAHASISWA (Disembunyikan saat Print) -->
-  <div
-    id="studentModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalStudentName"
-    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-900/60 backdrop-blur-xs"
-  >
-    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-canvas-200 overflow-hidden max-h-[90vh] flex flex-col">
-      <!-- Header Modal -->
-      <div class="bg-gradient-to-r from-navy-900 to-navy-700 text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-4">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 text-xs text-navy-200 font-mono">
-            <span id="modalStudentNim">-</span>
-            <span aria-hidden="true">·</span>
-            <span id="modalStudentCohort" class="font-sans">Angkatan -</span>
-          </div>
-          <h3 id="modalStudentName" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5 leading-snug">
-            Detail Mahasiswa
-          </h3>
-        </div>
-        <button
-          id="closeModalBtn"
-          type="button"
-          aria-label="Tutup jendela detail"
-          class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
-        >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Konten Modal (Bisa di-scroll jika panjang) -->
-      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-5 flex-1">
-        <!-- Dirender dinamis via JS -->
-      </div>
-
-      <!-- Footer Modal: Tombol Salin WA & Tutup -->
-      <div class="px-5 sm:px-6 py-4 bg-canvas-50 border-t border-canvas-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <button
-          id="toggleWaPreviewBtn"
-          type="button"
-          class="text-xs font-medium text-navy-700 hover:text-navy-900 underline underline-offset-2 text-left cursor-pointer"
-        >
-          Lihat pratinjau teks WhatsApp
-        </button>
-        <div class="flex items-center justify-end gap-2">
-          <button
-            id="cancelModalBtn"
-            type="button"
-            class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-canvas-200 bg-white text-canvas-700 hover:bg-canvas-100 transition-colors cursor-pointer"
-          >
-            Tutup
-          </button>
-          <button
-            id="copyWaBtn"
-            type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-            </svg>
-            <span id="copyWaBtnText">Salin Ringkasan WhatsApp</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer Panorama Menyambung dengan Variasi Mirror (Disembunyikan saat Print) -->
-  <footer class="no-print mt-10 pt-4 overflow-hidden">
-    <div class="relative w-full h-20 sm:h-28 flex items-end justify-center overflow-hidden">
-      <img
-        src="assets/footer-ternak.png"
-        alt=""
-        aria-hidden="true"
-        class="hidden md:block h-full w-auto max-w-none shrink-0 object-contain object-bottom -scale-x-100 opacity-90 contrast-125 -mr-1 select-none pointer-events-none"
-      />
-      <img
-        src="assets/footer-ternak.png"
-        alt="Ilustrasi siluet garis kuda, sapi, dan ayam Magister Peternakan UNDIP"
-        class="h-full w-auto max-w-none shrink-0 object-contain object-bottom opacity-95 contrast-125 select-none pointer-events-none"
-      />
-      <img
-        src="assets/footer-ternak.png"
-        alt=""
-        aria-hidden="true"
-        class="hidden sm:block h-full w-auto max-w-none shrink-0 object-contain object-bottom -scale-x-100 opacity-90 contrast-125 -ml-1 select-none pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-canvas-50 to-transparent"
-      ></div>
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-canvas-50 to-transparent"
-      ></div>
-    </div>
-    <div class="bg-navy-900 text-navy-100 border-t border-navy-800 py-4 px-4 text-center">
-      <p class="text-xs font-medium tracking-wide">
-        Program Studi Magister Peternakan · Fakultas Peternakan dan Pertanian · Universitas Diponegoro
-      </p>
-    </div>
-  </footer>
-
-  <script>
+<script>
     // URL Publikasi CSV Google Sheets (Tab Data_Bersih)
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRNYCklxTRvwKVF-EXwR6vn_EnMOmWzv7hJ6jBxfXG3oT-NFN3hXWZFQX4DaPknbobuSp1BBMYV_Wfc/pub?gid=513739266&single=true&output=csv";
+    const CACHE_KEY = "magpet_undip_csv_cache_v1";
 
     // Definisi urutan fase akademik + warna aksen visual
     const PHASES = [
@@ -578,7 +12,6 @@
       { key: "Siap Wisuda", label: "Siap Wisuda", barColor: "bg-sage-600", dotColor: "bg-sage-600" }
     ];
 
-    // State aplikasi terpusat
     const state = {
       rows: [],
       lecturer: "",
@@ -586,11 +19,10 @@
       cohort: "",
       query: "",
       chartExpanded: false,
-      chartSort: "total", // "total" | "name"
+      chartSort: "total",
       activeStudent: null
     };
 
-    // Helper sanitasi teks HTML untuk keamanan XSS
     const escapeHtml = (value) =>
       String(value ?? "").replace(/[&<>"']/g, (char) => ({
         "&": "&amp;",
@@ -600,14 +32,92 @@
         "'": "&#39;"
       }[char]));
 
-    // Helper status tahap sudah/belum
     const isStageDone = (status) => String(status || "").trim().toLowerCase() === "sudah";
 
-    // Helper pembaca kolom secara fleksibel (case-insensitive & trim spasi)
+    // Helper pasang event secara aman (tidak crash jika ada elemen yang terlewat)
+    function onId(id, event, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(event, handler);
+    }
+
+    function setNotice(message) {
+      const box = document.getElementById("noticeBox");
+      if (!box) return;
+      box.textContent = message;
+      box.classList.toggle("hidden", !message);
+    }
+
+    // Tampilkan error JS tak terduga langsung di layar agar mudah dilacak
+    window.addEventListener("error", (e) => {
+      setNotice(`Terjadi kesalahan skrip: ${e.message}. Pastikan seluruh kode HTML tersalin utuh.`);
+    });
+
+    // Parser CSV cadangan jika CDN PapaParse lambat/diblokir jaringan
+    function parseCsvFallback(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(cell);
+          cell = "";
+        } else if (ch === "\n" || ch === "\r") {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell);
+          if (row.some((v) => v.trim() !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell !== "" || row.length) {
+        row.push(cell);
+        if (row.some((v) => v.trim() !== "")) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.replace(/^\uFEFF/, "").trim());
+      return rows.slice(1).map((cols) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = cols[idx] ?? "";
+        });
+        return obj;
+      });
+    }
+
+    function parseCsvText(csvText) {
+      if (typeof window.Papa !== "undefined" && typeof window.Papa.parse === "function") {
+        const parsed = window.Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true
+        });
+        return parsed.data || [];
+      }
+      return parseCsvFallback(csvText);
+    }
+
     function createRowAccessor(rawRow) {
       const normalizedMap = {};
       Object.keys(rawRow || {}).forEach((key) => {
-        normalizedMap[key.trim().toLowerCase()] = (rawRow[key] ?? "").toString().trim();
+        normalizedMap[key.replace(/^\uFEFF/, "").trim().toLowerCase()] = (rawRow[key] ?? "").toString().trim();
       });
       return (...candidates) => {
         for (const name of candidates) {
@@ -618,7 +128,6 @@
       };
     }
 
-    // Ekstrak tahun masuk dari digit ke-7 dan ke-8 NIM (misal 23010124410001 -> 2024)
     function extractCohortYear(nim) {
       const clean = String(nim || "").trim();
       if (clean.length >= 8 && /^\d{2}$/.test(clean.slice(6, 8))) {
@@ -627,7 +136,6 @@
       return "";
     }
 
-    // Menyusun ringkasan rencana ke depan per mahasiswa
     function buildUpcomingPlans(item) {
       const plans = [];
       if (!isStageDone(item.kolokium) && item.rencanaKolokium) {
@@ -648,7 +156,41 @@
       return plans;
     }
 
-    // Merender daftar rencana ke depan dalam sel tabel
+    function mapCsvToRows(csvText) {
+      const rawRows = parseCsvText(csvText);
+      return rawRows
+        .map((raw) => {
+          const get = createRowAccessor(raw);
+          const nim = get("NIM");
+          const smtRaw = parseInt(get("Semester Berjalan", "Semester"), 10);
+          const item = {
+            nim,
+            nama: get("Nama Mahasiswa", "Nama"),
+            tahunMasuk: extractCohortYear(nim),
+            p1: get("Pembimbing 1"),
+            p2: get("Pembimbing 2"),
+            semester: Number.isNaN(smtRaw) ? "-" : smtRaw,
+            tenggat: get("Tenggat Lulus Normal", "Tenggat") || "-",
+            kolokium: get("Kolokium"),
+            semhas: get("Semhas"),
+            publikasi: get("Publikasi"),
+            sidang: get("Sidang Tesis"),
+            ketercapaian: get("Ketercapaian") || "Belum Ada",
+            langkah: get("Langkah Selanjutnya") || "-",
+            rencanaKolokium: get("Rencana Kolokium"),
+            rencanaSemhas: get("Rencana Semhas"),
+            rencanaPublikasi: get("Rencana Publikasi"),
+            rencanaSidang: get("Rencana Sidang Tesis"),
+            rencanaTesis: get("Rencana Tesis")
+          };
+          item.rencanaText = buildUpcomingPlans(item)
+            .map((p) => `${p.label} ${p.detail}`)
+            .join(" ");
+          return item;
+        })
+        .filter((item) => item.nim !== "" && item.nama !== "");
+    }
+
     function renderPlanCell(item) {
       const plans = buildUpcomingPlans(item);
       if (!plans.length) {
@@ -670,7 +212,6 @@
       `;
     }
 
-    // Menyusun teks ringkasan rapi untuk dikirim ke WhatsApp
     function buildWhatsAppSummary(item) {
       const statusLabel = (val) => (isStageDone(val) ? "Sudah ✅" : "Belum ⏳");
       const plans = buildUpcomingPlans(item);
@@ -711,7 +252,6 @@
       return lines.join("\n");
     }
 
-    // Helper salin ke clipboard dengan fallback agar aman di localhost/file://
     async function copyTextToClipboard(text) {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -729,14 +269,6 @@
       return copied;
     }
 
-    // Menampilkan atau menyembunyikan pesan status/error
-    function setNotice(message) {
-      const box = document.getElementById("noticeBox");
-      box.textContent = message;
-      box.classList.toggle("hidden", !message);
-    }
-
-    // Mengembalikan daftar baris sesuai seluruh filter aktif
     function getFilteredRows() {
       const q = state.query.toLowerCase();
       return state.rows.filter((r) => {
@@ -752,7 +284,6 @@
       });
     }
 
-    // Menyusun label ringkasan filter aktif
     function getActiveFilterLabels() {
       return [
         state.lecturer && `Dosen: ${state.lecturer}`,
@@ -762,7 +293,6 @@
       ].filter(Boolean);
     }
 
-    // Memperbarui metadata kop cetak agar selalu akurat
     function updatePrintMetadata(filteredCount) {
       const labels = getActiveFilterLabels();
       const nowFormatted = new Date().toLocaleString("id-ID", {
@@ -772,22 +302,27 @@
         hour: "2-digit",
         minute: "2-digit"
       });
-      document.getElementById("printTimestamp").textContent = `Dicetak: ${nowFormatted} WIB`;
-      document.getElementById("printCount").textContent = `Jumlah data: ${filteredCount} mahasiswa`;
-      document.getElementById("printFilterSummary").textContent = labels.length
-        ? labels.join("  |  ")
-        : "Semua Mahasiswa (Tanpa Filter)";
+      const tsEl = document.getElementById("printTimestamp");
+      const countEl = document.getElementById("printCount");
+      const filterEl = document.getElementById("printFilterSummary");
+
+      if (tsEl) tsEl.textContent = `Dicetak: ${nowFormatted} WIB`;
+      if (countEl) countEl.textContent = `Jumlah data: ${filteredCount} mahasiswa`;
+      if (filterEl) {
+        filterEl.textContent = labels.length
+          ? labels.join("  |  ")
+          : "Semua Mahasiswa (Tanpa Filter)";
+      }
     }
 
-    // Toggle filter state
     function toggleFilter(key, value) {
       state[key] = state[key] === value ? "" : value;
       renderAll();
     }
 
-    // Mengisi opsi dropdown tahun masuk secara dinamis berdasarkan CSV
     function syncCohortOptions() {
       const select = document.getElementById("cohortFilter");
+      if (!select) return;
       const currentVal = state.cohort;
       const years = [
         ...new Set(state.rows.map((r) => r.tahunMasuk).filter(Boolean))
@@ -800,21 +335,47 @@
       select.value = years.includes(currentVal) ? currentVal : "";
     }
 
-    // Mengambil dan memparsing data CSV dari Google Sheets
+    // Muat cache terlebih dahulu jika ada supaya tampilan instan
+    function loadFromCacheIfAvailable() {
+      try {
+        const cachedCsv = localStorage.getItem(CACHE_KEY);
+        if (!cachedCsv) return false;
+        const rows = mapCsvToRows(cachedCsv);
+        if (!rows.length) return false;
+        state.rows = rows;
+        syncCohortOptions();
+        renderAll();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     async function fetchSheetData() {
       const syncEl = document.getElementById("syncStatus");
       const reloadBtn = document.getElementById("reloadBtn");
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      const hadCache = state.rows.length > 0 || loadFromCacheIfAvailable();
 
-      syncEl.textContent = "Menyinkronkan data dari spreadsheet...";
-      reloadBtn.disabled = true;
-      reloadBtn.classList.add("opacity-60");
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+      if (syncEl) {
+        syncEl.textContent = hadCache
+          ? `Menampilkan cache (${state.rows.length} mhs) · Menyinkronkan data terbaru...`
+          : "Menyinkronkan data dari spreadsheet...";
+      }
+      if (reloadBtn) {
+        reloadBtn.disabled = true;
+        reloadBtn.classList.add("opacity-60");
+      }
       setNotice("");
 
       try {
         const cacheBustedUrl = `${CSV_URL}${CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`;
-        const response = await fetch(cacheBustedUrl, { signal: controller.signal });
+        const response = await fetch(cacheBustedUrl, {
+          signal: controller.signal,
+          cache: "no-store"
+        });
         clearTimeout(timeoutId);
 
         if (!response.ok) {
@@ -822,42 +383,18 @@
         }
 
         const csvText = await response.text();
-        const parsed = Papa.parse(csvText, {
-          header: true,
-          skipEmptyLines: true
-        });
+        if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
+          throw new Error("Tautan spreadsheet mengembalikan halaman HTML, bukan CSV. Periksa status publikasi Google Sheets.");
+        }
 
-        state.rows = parsed.data
-          .map((raw) => {
-            const get = createRowAccessor(raw);
-            const nim = get("NIM");
-            const smtRaw = parseInt(get("Semester Berjalan", "Semester"), 10);
-            const item = {
-              nim,
-              nama: get("Nama Mahasiswa", "Nama"),
-              tahunMasuk: extractCohortYear(nim),
-              p1: get("Pembimbing 1"),
-              p2: get("Pembimbing 2"),
-              semester: Number.isNaN(smtRaw) ? "-" : smtRaw,
-              tenggat: get("Tenggat Lulus Normal", "Tenggat") || "-",
-              kolokium: get("Kolokium"),
-              semhas: get("Semhas"),
-              publikasi: get("Publikasi"),
-              sidang: get("Sidang Tesis"),
-              ketercapaian: get("Ketercapaian") || "Belum Ada",
-              langkah: get("Langkah Selanjutnya") || "-",
-              rencanaKolokium: get("Rencana Kolokium"),
-              rencanaSemhas: get("Rencana Semhas"),
-              rencanaPublikasi: get("Rencana Publikasi"),
-              rencanaSidang: get("Rencana Sidang Tesis"),
-              rencanaTesis: get("Rencana Tesis")
-            };
-            item.rencanaText = buildUpcomingPlans(item)
-              .map((p) => `${p.label} ${p.detail}`)
-              .join(" ");
-            return item;
-          })
-          .filter((item) => item.nim !== "" && item.nama !== "");
+        const rows = mapCsvToRows(csvText);
+        state.rows = rows;
+
+        try {
+          localStorage.setItem(CACHE_KEY, csvText);
+        } catch {
+          // Abaikan jika storage penuh/mode privat
+        }
 
         syncCohortOptions();
 
@@ -865,26 +402,37 @@
           hour: "2-digit",
           minute: "2-digit"
         });
-        syncEl.textContent = `Sinkron pukul ${now} · ${state.rows.length} mahasiswa`;
+        if (syncEl) syncEl.textContent = `Sinkron pukul ${now} · ${state.rows.length} mahasiswa`;
         renderAll();
       } catch (err) {
         clearTimeout(timeoutId);
-        syncEl.textContent = "Gagal memuat data";
         const reason = err.name === "AbortError"
-          ? "Waktu permintaan habis (timeout). Periksa koneksi internet Anda."
-          : `Terjadi kendala saat mengambil CSV (${err.message}).`;
-        setNotice(`${reason} Silakan klik "Muat Ulang" beberapa saat lagi.`);
-        document.getElementById("tableBody").innerHTML =
-          '<tr><td colspan="11" class="px-6 py-10 text-center text-sm text-canvas-500">Data belum dapat ditampilkan.</td></tr>';
+          ? "Waktu permintaan habis (>20 detik). Koneksi ke Google Sheets sedang lambat."
+          : `Gagal mengambil CSV (${err.message}).`;
+
+        if (hadCache) {
+          if (syncEl) syncEl.textContent = `Mode offline/cache · ${state.rows.length} mahasiswa`;
+          setNotice(`${reason} Menampilkan data tersimpan terakhir. Klik "Muat Ulang" untuk mencoba lagi.`);
+        } else {
+          if (syncEl) syncEl.textContent = "Gagal memuat data";
+          setNotice(`${reason} Pastikan koneksi internet aktif dan klik "Muat Ulang".`);
+          const tbody = document.getElementById("tableBody");
+          if (tbody) {
+            tbody.innerHTML =
+              '<tr><td colspan="11" class="px-6 py-10 text-center text-sm text-canvas-500">Data belum dapat ditampilkan. Klik tombol "Muat Ulang" di atas.</td></tr>';
+          }
+        }
       } finally {
-        reloadBtn.disabled = false;
-        reloadBtn.classList.remove("opacity-60");
+        if (reloadBtn) {
+          reloadBtn.disabled = false;
+          reloadBtn.classList.remove("opacity-60");
+        }
       }
     }
 
-    // Merender 4 kartu KPI ringkas sesuai hasil filter aktif
     function renderKpiCards() {
       const container = document.getElementById("kpiGrid");
+      if (!container) return;
       const filtered = getFilteredRows();
       const total = filtered.length;
       const siapWisuda = filtered.filter((r) => r.langkah.toLowerCase() === "siap wisuda").length;
@@ -919,3 +467,670 @@
         {
           label: "Dosen Pembimbing",
           value: activeLecturers,
+          sub: "Terlibat pada hasil filter ini",
+          accent: "text-amberSoft-700 bg-amberSoft-50 border-amberSoft-100",
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />`
+        }
+      ];
+
+      container.innerHTML = cards
+        .map(
+          (c) => `
+          <div class="bg-white border border-canvas-200/90 rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-medium text-canvas-500">${c.label}</p>
+              <p class="font-display text-2xl font-bold tabular-nums text-navy-900 mt-1">${c.value}</p>
+              <p class="text-[11px] text-canvas-500 mt-1">${c.sub}</p>
+            </div>
+            <div class="p-2.5 rounded-xl border ${c.accent} shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                ${c.icon}
+              </svg>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderPhaseCards() {
+      const grid = document.getElementById("phaseGrid");
+      if (!grid) return;
+      const baseRows = state.rows.filter((r) => {
+        const matchLecturer = !state.lecturer || r.p1 === state.lecturer || r.p2 === state.lecturer;
+        const matchCohort = !state.cohort || r.tahunMasuk === state.cohort;
+        return matchLecturer && matchCohort;
+      });
+      const baseTotal = baseRows.length || 1;
+
+      grid.innerHTML = PHASES.map((phase) => {
+        const matches = baseRows.filter(
+          (r) => r.langkah.toLowerCase() === phase.key.toLowerCase()
+        );
+        const pct = Math.round((matches.length / baseTotal) * 100);
+        const isActive = state.phase === phase.key;
+        const previewNames = matches.length
+          ? matches.slice(0, 3).map((m) => escapeHtml(m.nama)).join(", ") +
+            (matches.length > 3 ? ` (+${matches.length - 3})` : "")
+          : "Tidak ada mahasiswa";
+
+        return `
+          <button
+            type="button"
+            data-phase="${escapeHtml(phase.key)}"
+            class="group text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 ${
+              isActive
+                ? "bg-navy-50/90 border-navy-600 ring-2 ring-navy-600/20 shadow-sm -translate-y-0.5"
+                : "bg-white border-canvas-200/90 hover:border-navy-300 hover:shadow-sm hover:-translate-y-0.5"
+            }"
+          >
+            <div class="w-full">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800">
+                  <span class="w-2 h-2 rounded-full ${phase.dotColor}"></span>
+                  ${escapeHtml(phase.label)}
+                </span>
+                <span class="font-display text-xl font-bold tabular-nums text-navy-800">${matches.length}</span>
+              </div>
+              <div class="mt-2.5 w-full h-1.5 rounded-full bg-canvas-100 overflow-hidden">
+                <div class="h-full rounded-full ${phase.barColor} transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <p class="text-xs text-canvas-500 line-clamp-2 leading-relaxed">
+              ${previewNames}
+            </p>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-phase]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleFilter("phase", btn.dataset.phase));
+      });
+    }
+
+    function renderLecturerChips() {
+      const container = document.getElementById("lecturerChips");
+      const statsEl = document.getElementById("lecturerStats");
+      if (!container) return;
+
+      const lecturers = [
+        ...new Set(state.rows.flatMap((r) => [r.p1, r.p2]).filter(Boolean))
+      ].sort((a, b) => a.localeCompare(b, "id"));
+
+      if (!lecturers.length) {
+        container.innerHTML = '<span class="text-xs text-canvas-500">Belum ada data pembimbing.</span>';
+        if (statsEl) statsEl.textContent = "";
+        return;
+      }
+
+      container.innerHTML = lecturers.map((name) => {
+        const count = state.rows.filter((r) => r.p1 === name || r.p2 === name).length;
+        const isActive = state.lecturer === name;
+        return `
+          <button
+            type="button"
+            data-lecturer="${escapeHtml(name)}"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
+              isActive
+                ? "bg-navy-700 border-navy-700 text-white shadow-sm"
+                : "bg-canvas-50 border-canvas-200 text-canvas-700 hover:bg-navy-50 hover:text-navy-800 hover:border-navy-200"
+            }"
+          >
+            <span>${escapeHtml(name)}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
+              isActive ? "bg-white/20 text-white" : "bg-white text-canvas-600 border border-canvas-200"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      if (statsEl) {
+        if (state.lecturer) {
+          const p1Count = state.rows.filter((r) => r.p1 === state.lecturer).length;
+          const p2Count = state.rows.filter((r) => r.p2 === state.lecturer).length;
+          statsEl.textContent = `Pembimbing 1: ${p1Count} · Pembimbing 2: ${p2Count}`;
+        } else {
+          statsEl.textContent = `${lecturers.length} dosen terdaftar`;
+        }
+      }
+
+      container.querySelectorAll("[data-lecturer]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleFilter("lecturer", btn.dataset.lecturer));
+      });
+    }
+
+    function renderLecturerChart() {
+      const container = document.getElementById("lecturerChartBody");
+      const scopeNote = document.getElementById("chartScopeNote");
+      if (!container) return;
+
+      const scopedRows = state.rows.filter((r) => {
+        const matchCohort = !state.cohort || r.tahunMasuk === state.cohort;
+        const matchPhase = !state.phase || r.langkah.toLowerCase() === state.phase.toLowerCase();
+        return matchCohort && matchPhase;
+      });
+
+      const scopeParts = [
+        state.cohort && `Angkatan ${state.cohort}`,
+        state.phase && `Fase ${state.phase}`
+      ].filter(Boolean);
+
+      if (scopeNote) {
+        scopeNote.textContent = scopeParts.length
+          ? `Menampilkan beban bimbingan untuk ${scopeParts.join(" · ")}. Klik baris dosen untuk menyaring tabel.`
+          : "Menampilkan seluruh mahasiswa terdaftar. Klik baris dosen untuk menyaring tabel.";
+      }
+
+      const map = new Map();
+      scopedRows.forEach((r) => {
+        if (r.p1) {
+          if (!map.has(r.p1)) map.set(r.p1, { name: r.p1, p1: 0, p2: 0 });
+          map.get(r.p1).p1 += 1;
+        }
+        if (r.p2) {
+          if (!map.has(r.p2)) map.set(r.p2, { name: r.p2, p1: 0, p2: 0 });
+          map.get(r.p2).p2 += 1;
+        }
+      });
+
+      const items = [...map.values()].map((d) => ({ ...d, total: d.p1 + d.p2 }));
+
+      if (state.chartSort === "name") {
+        items.sort((a, b) => a.name.localeCompare(b.name, "id"));
+      } else {
+        items.sort((a, b) => b.total - a.total || b.p1 - a.p1 || a.name.localeCompare(b.name, "id"));
+      }
+
+      if (!items.length) {
+        container.innerHTML =
+          '<p class="text-xs text-canvas-500 py-4 text-center">Belum ada data beban bimbingan untuk filter saat ini.</p>';
+        return;
+      }
+
+      const maxTotal = Math.max(...items.map((i) => i.total), 1);
+
+      container.innerHTML = items
+        .map((d) => {
+          const isActive = state.lecturer === d.name;
+          const p1Width = (d.p1 / maxTotal) * 100;
+          const p2Width = (d.p2 / maxTotal) * 100;
+
+          return `
+            <button
+              type="button"
+              data-chart-lecturer="${escapeHtml(d.name)}"
+              class="w-full text-left grid grid-cols-1 sm:grid-cols-12 items-center gap-1.5 sm:gap-3 px-3 py-2 rounded-xl border transition-all cursor-pointer ${
+                isActive
+                  ? "bg-navy-50 border-navy-500 ring-1 ring-navy-500/30"
+                  : "bg-white border-canvas-200/80 hover:border-navy-200 hover:bg-navy-50/30"
+              }"
+            >
+              <div class="sm:col-span-4 flex items-center justify-between sm:justify-start gap-2 min-w-0">
+                <span class="text-xs font-semibold truncate ${isActive ? "text-navy-900" : "text-canvas-800"}" title="${escapeHtml(d.name)}">
+                  ${escapeHtml(d.name)}
+                </span>
+                <span class="sm:hidden text-[11px] font-bold text-navy-800 tabular-nums shrink-0">
+                  ${d.total} mhs
+                </span>
+              </div>
+
+              <div class="sm:col-span-6 flex items-center gap-2">
+                <div class="w-full h-5 rounded-lg bg-canvas-100 overflow-hidden flex">
+                  ${
+                    d.p1 > 0
+                      ? `<div
+                          class="h-full bg-navy-700 text-white text-[10px] font-semibold flex items-center justify-center transition-all duration-300"
+                          style="width: ${p1Width}%"
+                          title="Pembimbing 1: ${d.p1} mahasiswa"
+                        >${d.p1}</div>`
+                      : ""
+                  }
+                  ${
+                    d.p2 > 0
+                      ? `<div
+                          class="h-full bg-sky-400 text-navy-900 text-[10px] font-semibold flex items-center justify-center transition-all duration-300"
+                          style="width: ${p2Width}%"
+                          title="Pembimbing 2: ${d.p2} mahasiswa"
+                        >${d.p2}</div>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <div class="hidden sm:flex sm:col-span-2 items-center justify-end gap-2 text-[11px] tabular-nums whitespace-nowrap">
+                <span class="text-canvas-500">P1:${d.p1} · P2:${d.p2}</span>
+                <span class="px-2 py-0.5 rounded-md font-bold bg-navy-50 text-navy-800 border border-navy-100">
+                  ${d.total}
+                </span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("[data-chart-lecturer]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleFilter("lecturer", btn.dataset.chartLecturer));
+      });
+    }
+
+    function renderActiveFilterPills() {
+      const bar = document.getElementById("activeFiltersBar");
+      if (!bar) return;
+      const pills = [];
+
+      if (state.lecturer) pills.push({ key: "lecturer", label: `Dosen: ${state.lecturer}` });
+      if (state.phase) pills.push({ key: "phase", label: `Fase: ${state.phase}` });
+      if (state.cohort) pills.push({ key: "cohort", label: `Angkatan: ${state.cohort}` });
+      if (state.query) pills.push({ key: "query", label: `Cari: "${state.query}"` });
+
+      if (!pills.length) {
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+        bar.innerHTML = "";
+        return;
+      }
+
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+      bar.innerHTML = `
+        <span class="text-xs font-medium text-canvas-500">Filter aktif:</span>
+        ${pills
+          .map(
+            (p) => `
+            <button
+              type="button"
+              data-clear-filter="${p.key}"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-navy-50 text-navy-700 border border-navy-200 hover:bg-navy-100 transition-colors cursor-pointer"
+              title="Hapus filter ini"
+            >
+              <span>${escapeHtml(p.label)}</span>
+              <span aria-hidden="true" class="text-navy-500 font-bold">&times;</span>
+            </button>
+          `
+          )
+          .join("")}
+      `;
+
+      bar.querySelectorAll("[data-clear-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.clearFilter;
+          state[key] = "";
+          const cohortEl = document.getElementById("cohortFilter");
+          const searchEl = document.getElementById("searchInput");
+          if (key === "cohort" && cohortEl) cohortEl.value = "";
+          if (key === "query" && searchEl) searchEl.value = "";
+          renderAll();
+        });
+      });
+    }
+
+    function openStudentModal(nim) {
+      const modal = document.getElementById("studentModal");
+      const modalBody = document.getElementById("modalBody");
+      const item = state.rows.find((r) => r.nim === nim);
+      if (!item || !modal || !modalBody) return;
+
+      state.activeStudent = item;
+
+      const nimEl = document.getElementById("modalStudentNim");
+      const cohortEl = document.getElementById("modalStudentCohort");
+      const nameEl = document.getElementById("modalStudentName");
+
+      if (nimEl) nimEl.textContent = item.nim;
+      if (cohortEl) cohortEl.textContent = item.tahunMasuk ? `Angkatan ${item.tahunMasuk}` : "Angkatan -";
+      if (nameEl) nameEl.textContent = item.nama;
+
+      const isDone = item.langkah.toLowerCase() === "siap wisuda";
+      const isOvertime = typeof item.semester === "number" && item.semester > 4 && !isDone;
+
+      const stages = [
+        { label: "Kolokium", status: item.kolokium, plan: item.rencanaKolokium },
+        { label: "Semhas", status: item.semhas, plan: item.rencanaSemhas },
+        { label: "Publikasi", status: item.publikasi, plan: item.rencanaPublikasi },
+        { label: "Sidang Tesis", status: item.sidang, plan: item.rencanaSidang }
+      ];
+
+      const waText = buildWhatsAppSummary(item);
+
+      modalBody.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-2xl bg-canvas-50 border border-canvas-200">
+            <p class="text-[11px] text-canvas-500">Semester</p>
+            <p class="text-sm font-bold text-navy-900 mt-0.5">
+              Smt ${escapeHtml(item.semester)}
+              ${
+                isOvertime
+                  ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-roseSoft-50 text-roseSoft-700 border border-roseSoft-100">&gt;4 Smt</span>'
+                  : ""
+              }
+            </p>
+          </div>
+          <div class="p-3 rounded-2xl bg-canvas-50 border border-canvas-200">
+            <p class="text-[11px] text-canvas-500">Tenggat Normal</p>
+            <p class="text-sm font-semibold text-canvas-800 mt-0.5">${escapeHtml(item.tenggat)}</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-canvas-50 border border-canvas-200">
+            <p class="text-[11px] text-canvas-500">Ketercapaian</p>
+            <p class="text-sm font-semibold text-canvas-800 mt-0.5">${escapeHtml(item.ketercapaian)}</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-canvas-50 border border-canvas-200">
+            <p class="text-[11px] text-canvas-500">Langkah Berikutnya</p>
+            <div class="mt-1">
+              <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded-full ${
+                isDone
+                  ? "bg-sage-50 text-sage-700 border border-sage-100"
+                  : "bg-amberSoft-50 text-amberSoft-700 border border-amberSoft-100"
+              }">
+                ${escapeHtml(item.langkah)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl border border-navy-100 bg-navy-50/40">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-navy-600">Pembimbing 1</p>
+            <p class="text-sm font-semibold text-navy-900 mt-1">${escapeHtml(item.p1 || "-")}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl border border-canvas-200 bg-white">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500">Pembimbing 2</p>
+            <p class="text-sm font-semibold text-canvas-800 mt-1">${escapeHtml(item.p2 || "-")}</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2.5">Status Tahapan Studi</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${stages
+              .map((st) => {
+                const done = isStageDone(st.status);
+                return `
+                  <div class="p-3 rounded-2xl border ${
+                    done ? "bg-sage-50/80 border-sage-100" : "bg-white border-canvas-200"
+                  }">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-xs font-semibold ${done ? "text-sage-700" : "text-canvas-800"}">${escapeHtml(st.label)}</span>
+                      ${
+                        done
+                          ? '<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-sage-600 text-white text-[11px]">&#10003;</span>'
+                          : '<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-canvas-100 text-canvas-500 text-[11px]">&bull;</span>'
+                      }
+                    </div>
+                    <p class="text-[11px] mt-1 font-medium ${done ? "text-sage-700" : "text-amberSoft-700"}">
+                      ${done ? "Sudah terlaksana" : "Belum terlaksana"}
+                    </p>
+                    ${
+                      !done && st.plan
+                        ? `<p class="text-[11px] text-canvas-600 mt-1.5 pt-1.5 border-t border-canvas-100 leading-snug"><span class="font-medium text-navy-700">Target:</span> ${escapeHtml(st.plan)}</p>`
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        ${
+          item.rencanaTesis
+            ? `
+            <div class="p-3.5 rounded-2xl bg-amberSoft-50/70 border border-amberSoft-100">
+              <p class="text-xs font-bold text-amberSoft-700">Catatan Rencana Tesis</p>
+              <p class="text-xs text-canvas-700 mt-1 leading-relaxed">${escapeHtml(item.rencanaTesis)}</p>
+            </div>
+          `
+            : ""
+        }
+
+        <div id="waPreviewBox" class="hidden">
+          <label class="block text-xs font-bold text-navy-700 mb-1.5">Pratinjau Pesan WhatsApp</label>
+          <pre id="waPreviewText" class="text-xs whitespace-pre-wrap font-sans bg-canvas-50 border border-canvas-200 rounded-2xl p-3.5 text-canvas-800 leading-relaxed max-h-48 overflow-y-auto custom-scroll">${escapeHtml(waText)}</pre>
+        </div>
+      `;
+
+      const copyTextEl = document.getElementById("copyWaBtnText");
+      const previewBtn = document.getElementById("toggleWaPreviewBtn");
+      if (copyTextEl) copyTextEl.textContent = "Salin Ringkasan WhatsApp";
+      if (previewBtn) previewBtn.textContent = "Lihat pratinjau teks WhatsApp";
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeStudentModal() {
+      const modal = document.getElementById("studentModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      document.body.classList.remove("overflow-hidden");
+      state.activeStudent = null;
+    }
+
+    function renderTable() {
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementById("tableBody");
+      const caption = document.getElementById("tableCaption");
+      const printBtn = document.getElementById("printBtn");
+      if (!thead || !tbody) return;
+
+      const filtered = getFilteredRows();
+      const activeLabels = getActiveFilterLabels();
+
+      if (caption) {
+        caption.textContent = `${activeLabels.length ? activeLabels.join(" · ") : "Semua Mahasiswa"} (${filtered.length})`;
+      }
+      if (printBtn) printBtn.disabled = filtered.length === 0;
+
+      updatePrintMetadata(filtered.length);
+      renderActiveFilterPills();
+
+      thead.innerHTML = state.lecturer
+        ? `
+          <th class="px-3 sm:px-4 py-3.5 text-center w-10">No</th>
+          <th class="px-4 py-3.5">NIM</th>
+          <th class="px-4 py-3.5">Nama Mahasiswa</th>
+          <th class="px-4 py-3.5">Peran Bimbingan</th>
+          <th class="px-4 py-3.5">Pembimbing Pendamping</th>
+          <th class="px-4 py-3.5">Semester</th>
+          <th class="px-4 py-3.5">Tenggat Normal</th>
+          <th class="px-4 py-3.5">Ketercapaian</th>
+          <th class="px-4 py-3.5">Langkah Selanjutnya</th>
+          <th class="px-4 py-3.5 min-w-[230px]">Rencana ke Depan</th>
+          <th class="no-print px-4 py-3.5 text-center">Detail</th>
+        `
+        : `
+          <th class="px-3 sm:px-4 py-3.5 text-center w-10">No</th>
+          <th class="px-4 py-3.5">NIM</th>
+          <th class="px-4 py-3.5">Nama Mahasiswa</th>
+          <th class="px-4 py-3.5">Pembimbing 1</th>
+          <th class="px-4 py-3.5">Pembimbing 2</th>
+          <th class="px-4 py-3.5">Semester</th>
+          <th class="px-4 py-3.5">Tenggat Normal</th>
+          <th class="px-4 py-3.5">Ketercapaian</th>
+          <th class="px-4 py-3.5">Langkah Selanjutnya</th>
+          <th class="px-4 py-3.5 min-w-[230px]">Rencana ke Depan</th>
+          <th class="no-print px-4 py-3.5 text-center">Detail</th>
+        `;
+
+      if (!filtered.length) {
+        tbody.innerHTML =
+          '<tr><td colspan="11" class="px-6 py-12 text-center text-sm text-canvas-500">Tidak ada data mahasiswa yang sesuai dengan filter saat ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const isDone = r.langkah.toLowerCase() === "siap wisuda";
+        const isOvertime = typeof r.semester === "number" && r.semester > 4 && !isDone;
+
+        const semesterBadge = isOvertime
+          ? '<span class="ml-1.5 inline-block px-2 py-0.5 text-[11px] font-semibold rounded-full bg-roseSoft-50 text-roseSoft-700 border border-roseSoft-100">&gt;4 Smt</span>'
+          : "";
+
+        const stepBadge = isDone
+          ? `<span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sage-50 text-sage-700 border border-sage-100">${escapeHtml(r.langkah)}</span>`
+          : `<span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amberSoft-50 text-amberSoft-700 border border-amberSoft-100">${escapeHtml(r.langkah)}</span>`;
+
+        const lecturerCells = state.lecturer
+          ? (() => {
+              const isP1 = r.p1 === state.lecturer;
+              const roleBadge = isP1
+                ? '<span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full bg-navy-50 text-navy-700 border border-navy-100">Pembimbing 1</span>'
+                : '<span class="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-canvas-100 text-canvas-700">Pembimbing 2</span>';
+              const companion = isP1 ? r.p2 || "-" : r.p1 || "-";
+              return `<td class="px-4 py-3.5 whitespace-nowrap align-top">${roleBadge}</td><td class="px-4 py-3.5 text-canvas-700 align-top">${escapeHtml(companion)}</td>`;
+            })()
+          : `<td class="px-4 py-3.5 text-canvas-800 align-top">${escapeHtml(r.p1 || "-")}</td><td class="px-4 py-3.5 text-canvas-600 align-top">${escapeHtml(r.p2 || "-")}</td>`;
+
+        return `
+          <tr
+            data-student-nim="${escapeHtml(r.nim)}"
+            class="student-row even:bg-canvas-50/40 hover:bg-navy-50/60 transition-colors cursor-pointer"
+            title="Klik untuk membuka detail & salin ringkasan WhatsApp"
+          >
+            <td class="px-3 sm:px-4 py-3.5 text-center text-xs font-medium text-canvas-500 tabular-nums align-top">${idx + 1}</td>
+            <td class="px-4 py-3.5 font-mono text-xs text-canvas-600 whitespace-nowrap align-top">${escapeHtml(r.nim)}</td>
+            <td class="px-4 py-3.5 font-semibold text-navy-900 whitespace-nowrap align-top">${escapeHtml(r.nama)}</td>
+            ${lecturerCells}
+            <td class="px-4 py-3.5 whitespace-nowrap text-canvas-800 align-top">Smt ${escapeHtml(r.semester)}${semesterBadge}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-canvas-600 align-top">${escapeHtml(r.tenggat)}</td>
+            <td class="px-4 py-3.5 text-canvas-700 align-top">${escapeHtml(r.ketercapaian)}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap align-top">${stepBadge}</td>
+            <td class="px-4 py-3.5 align-top">${renderPlanCell(r)}</td>
+            <td class="no-print px-4 py-3.5 text-center align-top whitespace-nowrap">
+              <button
+                type="button"
+                data-open-detail="${escapeHtml(r.nim)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy-50 text-navy-700 border border-navy-200 hover:bg-navy-700 hover:text-white transition-colors cursor-pointer"
+              >
+                Detail
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".student-row").forEach((row) => {
+        row.addEventListener("click", () => openStudentModal(row.dataset.studentNim));
+      });
+    }
+
+    function renderAll() {
+      renderKpiCards();
+      renderPhaseCards();
+      renderLecturerChips();
+      renderLecturerChart();
+      renderTable();
+    }
+
+    function handlePrint() {
+      const filtered = getFilteredRows();
+      if (!filtered.length) return;
+      updatePrintMetadata(filtered.length);
+      window.print();
+    }
+
+    // Pemasangan semua event listener secara aman
+    function bindEvents() {
+      onId("reloadBtn", "click", fetchSheetData);
+      onId("printBtn", "click", handlePrint);
+
+      window.addEventListener("beforeprint", () => {
+        updatePrintMetadata(getFilteredRows().length);
+      });
+
+      onId("resetBtn", "click", () => {
+        state.lecturer = "";
+        state.phase = "";
+        state.cohort = "";
+        state.query = "";
+        const cohortEl = document.getElementById("cohortFilter");
+        const searchEl = document.getElementById("searchInput");
+        if (cohortEl) cohortEl.value = "";
+        if (searchEl) searchEl.value = "";
+        renderAll();
+      });
+
+      onId("cohortFilter", "change", (e) => {
+        state.cohort = e.target.value;
+        renderAll();
+      });
+
+      onId("searchInput", "input", (e) => {
+        state.query = e.target.value.trim();
+        renderKpiCards();
+        renderTable();
+      });
+
+      onId("toggleChartBtn", "click", () => {
+        state.chartExpanded = !state.chartExpanded;
+        const panel = document.getElementById("lecturerChartPanel");
+        const btn = document.getElementById("toggleChartBtn");
+        const chevron = document.getElementById("toggleChartChevron");
+
+        if (panel) panel.classList.toggle("hidden", !state.chartExpanded);
+        if (btn) btn.setAttribute("aria-expanded", String(state.chartExpanded));
+        if (chevron) chevron.classList.toggle("rotate-180", state.chartExpanded);
+      });
+
+      document.querySelectorAll(".chart-sort-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.chartSort = btn.dataset.chartSort;
+          document.querySelectorAll(".chart-sort-btn").forEach((b) => {
+            const active = b.dataset.chartSort === state.chartSort;
+            b.classList.toggle("bg-navy-700", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("text-canvas-600", !active);
+          });
+          renderLecturerChart();
+        });
+      });
+
+      onId("closeModalBtn", "click", closeStudentModal);
+      onId("cancelModalBtn", "click", closeStudentModal);
+      onId("studentModal", "click", (e) => {
+        if (e.target === e.currentTarget) closeStudentModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && state.activeStudent) closeStudentModal();
+      });
+
+      onId("toggleWaPreviewBtn", "click", () => {
+        const box = document.getElementById("waPreviewBox");
+        const btn = document.getElementById("toggleWaPreviewBtn");
+        if (!box || !btn) return;
+        const hidden = box.classList.toggle("hidden");
+        btn.textContent = hidden ? "Lihat pratinjau teks WhatsApp" : "Sembunyikan pratinjau teks WhatsApp";
+      });
+
+      onId("copyWaBtn", "click", async () => {
+        if (!state.activeStudent) return;
+        const btnText = document.getElementById("copyWaBtnText");
+        try {
+          await copyTextToClipboard(buildWhatsAppSummary(state.activeStudent));
+          if (btnText) btnText.textContent = "Tersalin! Siap ditempel ke WhatsApp";
+          setTimeout(() => {
+            if (state.activeStudent && btnText) {
+              btnText.textContent = "Salin Ringkasan WhatsApp";
+            }
+          }, 2200);
+        } catch {
+          if (btnText) btnText.textContent = "Gagal menyalin otomatis";
+        }
+      });
+    }
+
+    // Jalankan segera tanpa menunggu DOMContentLoaded jika dokumen sudah siap
+    function initDashboard() {
+      bindEvents();
+      fetchSheetData();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initDashboard);
+    } else {
+      initDashboard();
+    }
+  </script>
