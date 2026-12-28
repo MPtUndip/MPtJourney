@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progres Studi Mahasiswa Magister Peternakan Universitas Diponegoro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f2f5fb', 100: '#e3eaf6', 200: '#c7d5ed', 300: '#9cb4de',
+              500: '#35508c', 600: '#1f366d', 700: '#142654', 800: '#0a163d', 900: '#050c24',
+            },
+            canvas: {
+              50: '#f6f8fc', 100: '#edf1f7', 200: '#dfe5f0', 300: '#cbd4e4',
+              500: '#647087', 600: '#49546b', 700: '#333e54', 800: '#1e2638', 900: '#111726',
+            },
+            sage: { 50: '#eef8f3', 100: '#d4eee0', 600: '#1f7a53', 700: '#1b5e40' },
+            amberSoft: { 50: '#fef8eb', 100: '#fae8c3', 600: '#b7791f', 700: '#7a4f13' },
+            roseSoft: { 50: '#fdf2f2', 100: '#f8d7d7', 600: '#c53030', 700: '#8a2525' },
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .custom-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f4f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd4e4; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #9cb4de; }
+
+    .print-only-col { display: none; }
+    .print-locked-notice { display: none; }
+
+    @page { size: A3 portrait; margin: 12mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #111726 !important; font-size: 9pt !important; }
+      .no-print { display: none !important; }
+
+      /* Pengaman: blokir cetak langsung (Ctrl+P) sebelum password Kaprodi diverifikasi */
+      body:not(.print-authorized) .print-protected { display: none !important; }
+      body:not(.print-authorized) .print-locked-notice { display: block !important; }
+
+      /* Tampilkan laporan & kolom Kendala hanya setelah verifikasi password */
+      body.print-authorized .print-only { display: block !important; }
+      body.print-authorized .print-only-col { display: table-cell !important; }
+
+      .print-container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .print-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+      .print-table-wrap { overflow: visible !important; }
+      table.print-table { width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; table-layout: fixed !important; }
+      table.print-table thead { display: table-header-group !important; }
+      table.print-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+      table.print-table th, table.print-table td {
+        border: 1px solid #cbd4e4 !important;
+        padding: 4px 5px !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        vertical-align: top !important;
+      }
+      table.print-table th { background-color: #e3eaf6 !important; color: #0a163d !important; font-weight: 700 !important; }
+      table.print-table th.col-no { width: 3% !important; text-align: center !important; }
+      table.print-table th.col-nim { width: 9% !important; }
+      table.print-table th.col-nama { width: 11.5% !important; }
+      table.print-table th.col-judul { width: 15% !important; }
+      table.print-table th.col-p1 { width: 9% !important; }
+      table.print-table th.col-p2 { width: 9% !important; }
+      table.print-table th.col-smt { width: 3.5% !important; text-align: center !important; }
+      table.print-table th.col-ketercapaian { width: 15.5% !important; }
+      table.print-table th.col-rencana { width: 11.5% !important; }
+      table.print-table th.col-kendala { width: 13% !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas-50 text-canvas-900 antialiased selection:bg-navy-100 selection:text-navy-700 min-h-screen flex flex-col">
+  <div class="no-print h-1.5 w-full bg-gradient-to-r from-navy-900 via-navy-600 to-amber-500"></div>
+
+  <!-- Pesan Jika Ada yang Mencoba Ctrl+P Tanpa Password -->
+  <div class="print-locked-notice p-10 text-center border-2 border-dashed border-canvas-300 m-8 rounded-2xl">
+    <h1 class="text-lg font-bold text-navy-900 mb-2">Akses Cetak Dilindungi</h1>
+    <p class="text-sm text-canvas-700">
+      Untuk melindungi privasi mahasiswa, pencetakan laporan hanya dapat dilakukan oleh Kaprodi melalui tombol <strong>Cetak Hasil</strong> dengan memasukkan password.
+    </p>
+  </div>
+
+  <div class="print-container max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-6 flex-1">
+
+    <!-- Kop Khusus Cetak -->
+    <div class="print-only hidden mb-5 pb-3 border-b-2 border-navy-800">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <img src="assets/logo-magpet.png" alt="Logo Magister Peternakan UNDIP" class="h-12 w-auto object-contain" />
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-navy-600">
+              Fakultas Peternakan dan Pertanian · Universitas Diponegoro
+            </p>
+            <h1 class="text-base font-bold text-navy-900 leading-tight">
+              Laporan Progres Studi Mahasiswa Magister Peternakan
+            </h1>
+          </div>
+        </div>
+        <div class="text-right text-[10px] text-canvas-600 leading-relaxed">
+          <div id="printTimestamp">Dicetak: -</div>
+          <div id="printCount" class="font-semibold text-navy-800">Jumlah data: 0 mahasiswa</div>
+        </div>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-canvas-200 text-[10px] text-canvas-700">
+        <span class="font-semibold text-navy-800">Filter Aktif:</span>
+        <span id="printFilterSummary">Semua Mahasiswa</span>
+        <span class="ml-2 text-canvas-500">(Diurutkan berdasarkan NIM)</span>
+      </div>
+    </div>
+
+    <!-- Header Dashboard -->
+    <header class="no-print relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white p-6 sm:p-8 mb-7 shadow-lg shadow-navy-900/10">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-navy-500/25 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+
+      <div class="relative flex flex-col items-center text-center gap-4">
+        <div class="bg-white/95 backdrop-blur-sm border border-white/40 rounded-2xl px-5 py-2.5 shadow-md">
+          <img
+            src="assets/logo-magpet.png"
+            alt="Logo Magister Peternakan Universitas Diponegoro"
+            class="h-10 sm:h-12 w-auto object-contain mx-auto"
+            decoding="async"
+          />
+        </div>
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/10 text-navy-100 border border-white/15 mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Dashboard Pemantauan Akademik
+          </span>
+          <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+            Progres Studi Mahasiswa Magister Peternakan Universitas Diponegoro
+          </h1>
+          <p class="text-xs sm:text-sm text-navy-200/90 italic mt-2">
+            "The summit of pleasure is the elimination of all that gives pain" ~Epicurus
+          </p>
+        </div>
+      </div>
+
+      <div class="relative mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-center sm:justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs text-navy-100">
+          <svg class="w-4 h-4 text-navy-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="syncStatus">Menyiapkan data...</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button
+            id="resetBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Filter
+          </button>
+          <button
+            id="reloadBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white text-navy-800 hover:bg-navy-50 transition-colors shadow-sm cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notifikasi Error / Peringatan -->
+    <div
+      id="noticeBox"
+      role="alert"
+      class="no-print hidden mb-6 p-4 rounded-2xl bg-roseSoft-50 border border-roseSoft-100 text-roseSoft-700 text-sm"
+    ></div>
+
+    <!-- KPI Ringkas -->
+    <section class="no-print mb-7" aria-label="Ringkasan statistik">
+      <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- Bagian 1: Ringkasan Tahap Ketercapaian -->
+    <section class="no-print mb-7" aria-labelledby="heading-fase">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="heading-fase" class="text-xs font-bold uppercase tracking-wider text-navy-700 flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-navy-600 inline-block"></span>
+          Ringkasan Tahap Ketercapaian
+        </h2>
+        <span class="text-xs text-canvas-500 hidden sm:inline">Klik kartu untuk menyaring mahasiswa berdasarkan tahap kosong pertama</span>
+      </div>
+      <div id="phaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- Bagian 2: Bimbingan per Dosen & Grafik Lipat (Dipisah Aktif vs Siap Wisuda) -->
+    <section class="no-print mb-7" aria-labelledby="heading-dosen">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 id="heading-dosen" class="text-xs font-bold uppercase tracking-wider text-navy-700 flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-navy-600 inline-block"></span>
+          Beban Bimbingan per Dosen
+        </h2>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="lecturerStats" class="text-xs font-medium text-canvas-500">Memuat daftar dosen...</span>
+          <div id="lecturerScopeGroup" class="inline-flex rounded-xl border border-canvas-200 bg-white p-0.5 text-[11px] font-medium shadow-sm">
+            <button type="button" data-scope="split" class="px-2.5 py-1 rounded-lg bg-navy-700 text-white transition-colors cursor-pointer">
+              Pisahkan
+            </button>
+            <button type="button" data-scope="aktif" class="px-2.5 py-1 rounded-lg text-canvas-600 hover:text-navy-700 transition-colors cursor-pointer">
+              Belum Wisuda
+            </button>
+            <button type="button" data-scope="wisuda" class="px-2.5 py-1 rounded-lg text-canvas-600 hover:text-navy-700 transition-colors cursor-pointer">
+              Siap Wisuda
+            </button>
+          </div>
+          <button
+            id="toggleChartBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="lecturerChartPanel"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-navy-200 bg-white text-navy-700 hover:bg-navy-50 transition-colors shadow-sm cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-navy-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Grafik Beban (P1 vs P2)</span>
+            <svg id="toggleChartChevron" class="w-3.5 h-3.5 text-navy-500 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-canvas-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div id="lecturerChips" class="p-4 sm:p-5 space-y-5">
+          <span class="text-xs text-canvas-500">Memuat daftar dosen...</span>
+        </div>
+
+        <div id="lecturerChartPanel" class="hidden border-t border-canvas-200 bg-canvas-50/60 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-navy-800">
+                Distribusi Beban Bimbingan Dosen (Pembimbing 1 vs Pembimbing 2)
+              </h3>
+              <p id="chartScopeNote" class="text-[11px] text-canvas-500 mt-0.5">
+                Mahasiswa belum siap wisuda dan sudah siap wisuda dipisahkan. Klik baris dosen untuk menyaring tabel.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-canvas-700 bg-white px-3 py-1.5 rounded-xl border border-canvas-200">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-navy-700"></span>Aktif P1</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Aktif P2</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sage-700"></span>Wisuda P1</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-300"></span>Wisuda P2</span>
+              </div>
+              <div id="chartSortGroup" class="inline-flex rounded-xl border border-canvas-200 bg-white p-0.5 text-[11px] font-medium">
+                <button type="button" data-chart-sort="total" class="px-2.5 py-1 rounded-lg bg-navy-700 text-white transition-colors cursor-pointer">
+                  Terbanyak
+                </button>
+                <button type="button" data-chart-sort="name" class="px-2.5 py-1 rounded-lg text-canvas-600 hover:text-navy-700 transition-colors cursor-pointer">
+                  A–Z
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="lecturerChartBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Tabel Mahasiswa -->
+    <section class="print-protected" aria-labelledby="tableCaption">
+      <div class="print-card bg-white border border-canvas-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div class="no-print px-4 sm:px-6 py-4 border-b border-canvas-200 bg-gradient-to-r from-white to-canvas-50/70 space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 id="tableCaption" class="text-sm sm:text-base font-bold text-navy-800">Semua Mahasiswa</h2>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+              <select
+                id="statusFilter"
+                aria-label="Filter status kelulusan"
+                class="px-3 py-2 text-sm rounded-xl border border-canvas-200 bg-white text-canvas-800 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-600 cursor-pointer"
+              >
+                <option value="">Semua Status</option>
+                <option value="aktif">Belum Siap Wisuda</option>
+                <option value="wisuda">Sudah Siap Wisuda</option>
+              </select>
+              <select
+                id="cohortFilter"
+                aria-label="Filter tahun masuk"
+                class="px-3 py-2 text-sm rounded-xl border border-canvas-200 bg-white text-canvas-800 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-600 cursor-pointer"
+              >
+                <option value="">Semua Tahun Masuk</option>
+              </select>
+              <div class="relative w-full sm:w-64">
+                <svg class="w-4 h-4 text-canvas-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Cari nama, NIM, judul, dosen..."
+                  aria-label="Cari mahasiswa"
+                  class="w-full pl-10 pr-3.5 py-2 text-sm rounded-xl border border-canvas-200 bg-white text-canvas-900 placeholder-canvas-500 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-600"
+                />
+              </div>
+              <button
+                id="printBtn"
+                type="button"
+                disabled
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-navy-700 text-white hover:bg-navy-800 active:scale-[0.99] transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Cetak Hasil</span>
+              </button>
+            </div>
+          </div>
+          <div id="activeFiltersBar" class="hidden flex-wrap items-center gap-2 pt-1"></div>
+        </div>
+
+        <div class="print-table-wrap custom-scroll overflow-x-auto">
+          <table class="print-table w-full text-left border-collapse text-sm">
+            <thead>
+              <tr id="tableHead" class="bg-navy-50/90 border-b border-canvas-200 text-xs font-bold uppercase tracking-wider text-navy-700"></tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-canvas-100">
+              <tr>
+                <td colspan="10" class="px-6 py-12 text-center text-sm text-canvas-500">
+                  Mengambil data terbaru dari spreadsheet...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catatan Kaki Khusus Cetak -->
+    <div class="print-only hidden mt-4 pt-2 border-t border-canvas-200 text-[9px] text-canvas-500">
+      <div class="flex items-center justify-between gap-4">
+        <span>Program Studi Magister Peternakan · Fakultas Peternakan dan Pertanian · Universitas Diponegoro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Mahasiswa -->
+  <div
+    id="studentModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalStudentName"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-900/60 backdrop-blur-sm"
+  >
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-canvas-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-700 text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-navy-200 font-mono">
+            <span id="modalStudentNim">-</span>
+            <span aria-hidden="true">·</span>
+            <span id="modalStudentCohort" class="font-sans">Angkatan -</span>
+          </div>
+          <h3 id="modalStudentName" class="text-lg sm:text-xl font-bold text-white mt-0.5 leading-snug">Detail Mahasiswa</h3>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Tutup jendela detail"
+          class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-5 flex-1"></div>
+
+      <div class="px-5 sm:px-6 py-4 bg-canvas-50 border-t border-canvas-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <button
+          id="toggleWaPreviewBtn"
+          type="button"
+          class="text-xs font-medium text-navy-700 hover:text-navy-900 underline underline-offset-2 text-left cursor-pointer"
+        >
+          Lihat pratinjau teks WhatsApp
+        </button>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            id="cancelModalBtn"
+            type="button"
+            class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-canvas-200 bg-white text-canvas-700 hover:bg-canvas-100 transition-colors cursor-pointer"
+          >
+            Tutup
+          </button>
+          <button
+            id="copyWaBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span id="copyWaBtnText">Salin Ringkasan WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Password Kaprodi Khusus Cetak -->
+  <div
+    id="passwordModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="passwordModalTitle"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/65 backdrop-blur-sm"
+  >
+    <form id="passwordForm" class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-canvas-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-700 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-white/10">
+            <svg class="w-5 h-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="passwordModalTitle" class="text-base font-bold leading-tight">Verifikasi Akses Cetak Kaprodi</h3>
+            <p class="text-[11px] text-navy-200">Laporan cetak A3 Portrait menyertakan data kendala</p>
+          </div>
+        </div>
+        <button
+          id="closePwModalBtn"
+          type="button"
+          aria-label="Tutup jendela password"
+          class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-canvas-600 leading-relaxed">
+          Masukkan password Kaprodi untuk membuka fitur cetak dan menampilkan kolom <strong>Kendala</strong> khusus pada hasil print.
+        </p>
+        <div>
+          <label for="kaprodiPasswordInput" class="block text-xs font-semibold text-navy-800 mb-1.5">Password Kaprodi</label>
+          <div class="relative">
+            <input
+              id="kaprodiPasswordInput"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Masukkan password..."
+              class="w-full pl-3.5 pr-10 py-2.5 text-sm rounded-xl border border-canvas-300 bg-white text-canvas-900 focus:outline-none focus:ring-2 focus:ring-navy-500/25 focus:border-navy-600"
+            />
+            <button
+              id="togglePwVisibilityBtn"
+              type="button"
+              aria-label="Tampilkan atau sembunyikan password"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-canvas-500 hover:text-navy-700 cursor-pointer"
+            >
+              <svg id="pwEyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+          <p id="passwordError" class="hidden mt-1.5 text-xs font-medium text-roseSoft-600">
+            Password salah. Akses cetak ditolak.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-canvas-50 border-t border-canvas-200 flex items-center justify-end gap-2">
+        <button
+          id="cancelPwModalBtn"
+          type="button"
+          class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-canvas-200 bg-white text-canvas-700 hover:bg-canvas-100 transition-colors cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-navy-700 text-white hover:bg-navy-800 transition-colors shadow-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Verifikasi &amp; Cetak
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer Panorama -->
+  <footer class="no-print mt-10 pt-4 overflow-hidden">
+    <div class="relative w-full h-20 sm:h-28 flex items-end justify-center overflow-hidden">
+      <img src="assets/footer-ternak.png" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="hidden md:block h-full w-auto max-w-none shrink-0 object-contain object-bottom -scale-x-100 opacity-90 contrast-125 -mr-1 select-none pointer-events-none" />
+      <img src="assets/footer-ternak.png" alt="Ilustrasi siluet garis kuda, sapi, dan ayam Magister Peternakan UNDIP" loading="lazy" decoding="async"
+        class="h-full w-auto max-w-none shrink-0 object-contain object-bottom opacity-95 contrast-125 select-none pointer-events-none" />
+      <img src="assets/footer-ternak.png" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        class="hidden sm:block h-full w-auto max-w-none shrink-0 object-contain object-bottom -scale-x-100 opacity-90 contrast-125 -ml-1 select-none pointer-events-none" />
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-canvas-50 to-transparent"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-canvas-50 to-transparent"></div>
+    </div>
+    <div class="bg-navy-900 text-navy-100 border-t border-navy-800 py-4 px-4 text-center">
+      <p class="text-xs font-medium tracking-wide">
+        Program Studi Magister Peternakan · Fakultas Peternakan dan Pertanian · Universitas Diponegoro
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRNYCklxTRvwKVF-EXwR6vn_EnMOmWzv7hJ6jBxfXG3oT-NFN3hXWZFQX4DaPknbobuSp1BBMYV_Wfc/pub?gid=513739266&single=true&output=csv";
+      const CACHE_KEY = "magpet_undip_csv_cache_v4";
+
+      // ============================================================
+      // KONFIGURASI PASSWORD CETAK KAPRODI
+      // Cara mengganti dengan hash SHA-256:
+      // 1. Buka halaman ini di browser -> tekan F12 (Console)
+      // 2. Ketik: buatHashPassword("PasswordBaruAnda")
+      // 3. Salin hasil hash ke KAPRODI_PASSWORD_HASH lalu kosongkan TEMP_PLAIN_PASSWORD
+      // ============================================================
+      const KAPRODI_PASSWORD_HASH = "";
+      const TEMP_PLAIN_PASSWORD = "KaprodiMagpet2026";
+
+      // Variasi nama header kolom di spreadsheet (huruf kecil)
+      const JUDUL_HEADERS = [
+        "judul penelitian mahasiswa",
+        "judul penelitian",
+        "judul tesis",
+        "judul proposal",
+        "judul riset",
+        "judul",
+        "topik penelitian",
+        "topik tesis",
+        "topik"
+      ];
+
+      const STAGE_DATE_HEADERS = {
+        kolokium: ["tanggal kolokium", "tgl kolokium", "tgl. kolokium", "kolokium tanggal", "tanggal pelaksanaan kolokium"],
+        semhas: ["tanggal semhas", "tgl semhas", "tgl. semhas", "tanggal seminar hasil", "tgl seminar hasil", "semhas tanggal"],
+        publikasi: ["tanggal publikasi", "tgl publikasi", "tgl. publikasi", "publikasi tanggal", "tanggal terbit"],
+        tesis: ["tanggal sidang tesis", "tgl sidang tesis", "tanggal tesis", "tgl tesis", "tanggal sidang", "tgl sidang", "sidang tesis tanggal"]
+      };
+
+      const KENDALA_HEADERS = [
+        "kendala", "kendala studi", "kendala mahasiswa",
+        "hambatan", "permasalahan", "kendala / hambatan", "catatan kendala"
+      ];
+
+      const PHASES = [
+        { key: "Kolokium", low: "kolokium", label: "Belum Kolokium", color: "bg-navy-500" },
+        { key: "Semhas", low: "semhas", label: "Belum Semhas", color: "bg-sky-500" },
+        { key: "Publikasi", low: "publikasi", label: "Belum Publikasi", color: "bg-amber-500" },
+        { key: "Sidang Tesis", low: "sidang tesis", label: "Belum Tesis", color: "bg-indigo-500" },
+        { key: "Siap Wisuda", low: "siap wisuda", label: "Siap Wisuda", color: "bg-sage-600" }
+      ];
+
+      const EMPTY_MARKERS = new Set([
+        "", "-", "—", "–", "belum", "belum ada", "tidak", "tidak ada",
+        "none", "n/a", "null", "kosong", "x", "no"
+      ]);
+
+      const PENDING_MARKERS = new Set([
+        "proses", "on progress", "berlangsung", "menunggu", "rencana", "draft", "revisi"
+      ]);
+
+      // Urut selalu naik berdasarkan NIM (tie-break berdasarkan nama)
+      function compareByNim(a, b) {
+        const nimCmp = String(a.nim ?? "").localeCompare(String(b.nim ?? ""), "id", {
+          numeric: true,
+          sensitivity: "base"
+        });
+        if (nimCmp !== 0) return nimCmp;
+        return String(a.nama ?? "").localeCompare(String(b.nama ?? ""), "id");
+      }
+
+      // SHA-256 pure JS (berfungsi baik di https:// maupun file:// lokal)
+      function sha256(str) {
+        const bytes = new TextEncoder().encode(String(str ?? ""));
+        const rightRotate = (v, amt) => (v >>> amt) | (v << (32 - amt));
+        const maxWord = 0x100000000;
+        const k = [];
+        let hash = [];
+        const isComposite = {};
+        let primeCount = 0;
+
+        for (let c = 2; primeCount < 64; c++) {
+          if (!isComposite[c]) {
+            for (let i = c * c; i < 320; i += c) isComposite[i] = 1;
+            if (primeCount < 8) hash[primeCount] = (Math.pow(c, 0.5) * maxWord) | 0;
+            k[primeCount++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        const bitLen = bytes.length * 8;
+        const padded = new Uint8Array(((bytes.length + 9 + 63) >> 6) << 6);
+        padded.set(bytes);
+        padded[bytes.length] = 0x80;
+        const view = new DataView(padded.buffer);
+        view.setUint32(padded.length - 8, Math.floor(bitLen / maxWord), false);
+        view.setUint32(padded.length - 4, bitLen >>> 0, false);
+
+        const w = new Array(64);
+        for (let off = 0; off < padded.length; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+          }
+
+          let [a, b, c, d, e, f, g, h] = hash;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + k[i] + w[i]) | 0;
+            const S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) | 0;
+
+            h = g; g = f; f = e; e = (d + temp1) | 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+          }
+
+          hash = [
+            (hash[0] + a) | 0, (hash[1] + b) | 0, (hash[2] + c) | 0, (hash[3] + d) | 0,
+            (hash[4] + e) | 0, (hash[5] + f) | 0, (hash[6] + g) | 0, (hash[7] + h) | 0
+          ];
+        }
+
+        return hash.map((v) => (v >>> 0).toString(16).padStart(8, "0")).join("");
+      }
+
+      // Utilitas console agar Kaprodi mudah membuat hash password baru
+      window.buatHashPassword = (passwordBaru) => sha256(passwordBaru);
+
+      function verifyKaprodiPassword(input) {
+        const clean = String(input ?? "");
+        const targetHash = KAPRODI_PASSWORD_HASH.trim().toLowerCase();
+        if (targetHash) return sha256(clean) === targetHash;
+        return clean === TEMP_PLAIN_PASSWORD;
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const dom = {
+        syncStatus: $("syncStatus"),
+        noticeBox: $("noticeBox"),
+        resetBtn: $("resetBtn"),
+        reloadBtn: $("reloadBtn"),
+        kpiGrid: $("kpiGrid"),
+        phaseGrid: $("phaseGrid"),
+        lecturerStats: $("lecturerStats"),
+        lecturerScopeGroup: $("lecturerScopeGroup"),
+        lecturerChips: $("lecturerChips"),
+        toggleChartBtn: $("toggleChartBtn"),
+        toggleChartChevron: $("toggleChartChevron"),
+        lecturerChartPanel: $("lecturerChartPanel"),
+        chartScopeNote: $("chartScopeNote"),
+        chartSortGroup: $("chartSortGroup"),
+        lecturerChartBody: $("lecturerChartBody"),
+        tableCaption: $("tableCaption"),
+        statusFilter: $("statusFilter"),
+        cohortFilter: $("cohortFilter"),
+        searchInput: $("searchInput"),
+        printBtn: $("printBtn"),
+        activeFiltersBar: $("activeFiltersBar"),
+        tableHead: $("tableHead"),
+        tableBody: $("tableBody"),
+        printTimestamp: $("printTimestamp"),
+        printCount: $("printCount"),
+        printFilterSummary: $("printFilterSummary"),
+        studentModal: $("studentModal"),
+        modalStudentNim: $("modalStudentNim"),
+        modalStudentCohort: $("modalStudentCohort"),
+        modalStudentName: $("modalStudentName"),
+        modalBody: $("modalBody"),
+        closeModalBtn: $("closeModalBtn"),
+        cancelModalBtn: $("cancelModalBtn"),
+        toggleWaPreviewBtn: $("toggleWaPreviewBtn"),
+        copyWaBtn: $("copyWaBtn"),
+        copyWaBtnText: $("copyWaBtnText"),
+        passwordModal: $("passwordModal"),
+        passwordForm: $("passwordForm"),
+        kaprodiPasswordInput: $("kaprodiPasswordInput"),
+        togglePwVisibilityBtn: $("togglePwVisibilityBtn"),
+        passwordError: $("passwordError"),
+        closePwModalBtn: $("closePwModalBtn"),
+        cancelPwModalBtn: $("cancelPwModalBtn")
+      };
+
+      const state = {
+        rows: [],
+        byNim: new Map(),
+        lecturerTotals: new Map(),
+        sortedLecturers: [],
+        lecturer: "",
+        phase: "",
+        status: "",       // "" | "aktif" | "wisuda"
+        cohort: "",
+        query: "",
+        lecturerScope: "split", // "split" | "aktif" | "wisuda"
+        chartExpanded: false,
+        chartSort: "total",
+        activeStudent: null,
+        showWaPreview: false,
+        activeController: null
+      };
+
+      const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+
+      function setNotice(msg) {
+        dom.noticeBox.textContent = msg;
+        dom.noticeBox.classList.toggle("hidden", !msg);
+      }
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let cell = "";
+        let inQuotes = false;
+
+        for (let i = 0, n = text.length; i < n; i++) {
+          const ch = text[i];
+          if (inQuotes) {
+            if (ch === '"' && text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && text[i + 1] === "\n") i++;
+            row.push(cell);
+            if (row.some((v) => v.trim())) rows.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += ch;
+          }
+        }
+        if (cell || row.length) {
+          row.push(cell);
+          if (row.some((v) => v.trim())) rows.push(row);
+        }
+        if (rows.length < 2) return { headers: [], items: [] };
+
+        const headers = rows[0].map((h) => h.replace(/^\uFEFF/, "").trim().toLowerCase());
+        const items = rows.slice(1).map((cols) => {
+          const obj = Object.create(null);
+          for (let i = 0; i < headers.length; i++) {
+            obj[headers[i]] = (cols[i] ?? "").trim();
+          }
+          return obj;
+        });
+        return { headers, items };
+      }
+
+      function pick(map, ...keys) {
+        for (const k of keys) {
+          const val = map[k];
+          if (val) return val;
+        }
+        return "";
+      }
+
+      function pickFuzzy(map, exactKeys, partialIncludes, excludeIncludes = []) {
+        const exact = pick(map, ...exactKeys);
+        if (exact) return exact;
+        for (const key of Object.keys(map)) {
+          if (excludeIncludes.some((ex) => key.includes(ex))) continue;
+          if (partialIncludes.some((inc) => key.includes(inc)) && map[key]) {
+            return map[key];
+          }
+        }
+        return "";
+      }
+
+      function cleanMeaningful(val) {
+        const trimmed = String(val ?? "").trim();
+        return EMPTY_MARKERS.has(trimmed.toLowerCase()) ? "" : trimmed;
+      }
+
+      function formatDisplayDate(rawStr) {
+        const s = cleanMeaningful(rawStr);
+        if (!s) return "";
+
+        const idFmt = new Intl.DateTimeFormat("id-ID", {
+          day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+        });
+
+        // Format YYYY-MM-DD atau YYYY/MM/DD
+        let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+        if (m) {
+          const y = parseInt(m[1], 10);
+          const mo = parseInt(m[2], 10);
+          const d = parseInt(m[3], 10);
+          const dt = new Date(Date.UTC(y, mo - 1, d));
+          if (dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d) {
+            return idFmt.format(dt);
+          }
+        }
+
+        // Format DD/MM/YYYY atau DD-MM-YYYY (standar Indonesia)
+        m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (m) {
+          let d = parseInt(m[1], 10);
+          let mo = parseInt(m[2], 10);
+          const y = parseInt(m[3], 10);
+          if (mo > 12 && d <= 12) { const tmp = d; d = mo; mo = tmp; }
+          const dt = new Date(Date.UTC(y, mo - 1, d));
+          if (dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d) {
+            return idFmt.format(dt);
+          }
+        }
+
+        return s;
+      }
+
+      function extractDateFromKetercapaian(text, aliases) {
+        const raw = String(text ?? "");
+        if (!raw) return "";
+        const lines = raw.split(/\r?\n|;/);
+        for (const line of lines) {
+          for (const alias of aliases) {
+            const re = new RegExp(`(?:^|,)\\s*${alias}\\s*[:\\-]\\s*([^\\r\\n;,]+)`, "i");
+            const match = line.match(re);
+            if (match && match[1]) {
+              const cleaned = cleanMeaningful(match[1]);
+              if (cleaned) return cleaned;
+            }
+          }
+        }
+        return "";
+      }
+
+      function parseStageInfo(stageVal, dateVal, ketercapaianText, aliases) {
+        const rawStage = String(stageVal ?? "").trim();
+        const lowStage = rawStage.toLowerCase();
+        const explicitDate = cleanMeaningful(dateVal);
+        const textDate = extractDateFromKetercapaian(ketercapaianText, aliases);
+
+        let done = false;
+        let inlineDate = "";
+
+        if (/^sudah\b/i.test(rawStage)) {
+          done = true;
+          const tail = rawStage.replace(/^sudah\b/i, "").replace(/^[\s:\-–—(]+/, "").replace(/[)\s]+$/, "").trim();
+          inlineDate = cleanMeaningful(tail);
+        } else if (rawStage && !EMPTY_MARKERS.has(lowStage) && !PENDING_MARKERS.has(lowStage)) {
+          const looksDoneWord = /^(ya|selesai|lulus|tercapai|terbit|accepted|published|done)$/i.test(lowStage);
+          const hasDateLikeDigit = /\d/.test(rawStage);
+          if (looksDoneWord) {
+            done = true;
+          } else if (hasDateLikeDigit) {
+            done = true;
+            inlineDate = rawStage;
+          }
+        }
+
+        if (explicitDate || (textDate && !EMPTY_MARKERS.has(lowStage))) {
+          done = true;
+        }
+
+        const formattedDate = formatDisplayDate(explicitDate || inlineDate || textDate);
+        return {
+          done,
+          date: formattedDate,
+          // Jika tercapai dengan tanggal -> tampilkan tanggal; jika tercapai tanpa tanggal -> "Sudah"; jika belum -> "" (kosong)
+          display: done ? (formattedDate || "Sudah") : ""
+        };
+      }
+
+      function extractCohort(nim) {
+        return nim.length >= 8 && /^\d{2}$/.test(nim.slice(6, 8))
+          ? String(2000 + parseInt(nim.slice(6, 8), 10))
+          : "";
+      }
+
+      function buildPlans(item) {
+        const plans = [];
+        if (!item.stages.kolokium.done && item.rencanaKolokium) plans.push({ label: "Kolokium", detail: item.rencanaKolokium });
+        if (!item.stages.semhas.done && item.rencanaSemhas) plans.push({ label: "Semhas", detail: item.rencanaSemhas });
+        if (!item.stages.publikasi.done && item.rencanaPublikasi) plans.push({ label: "Publikasi", detail: item.rencanaPublikasi });
+        if (!item.stages.tesis.done && item.rencanaSidang) plans.push({ label: "Sidang Tesis", detail: item.rencanaSidang });
+        if (item.rencanaTesis) plans.push({ label: "Rencana Tesis", detail: item.rencanaTesis });
+        return plans;
+      }
+
+      function getNextPhase(stages) {
+        if (!stages.kolokium.done) return "Kolokium";
+        if (!stages.semhas.done) return "Semhas";
+        if (!stages.publikasi.done) return "Publikasi";
+        if (!stages.tesis.done) return "Sidang Tesis";
+        return "Siap Wisuda";
+      }
+
+      function buildKetercapaianPlain(stages) {
+        return [
+          `Kolokium : ${stages.kolokium.display}`,
+          `Semhas : ${stages.semhas.display}`,
+          `Publikasi : ${stages.publikasi.display}`,
+          `Tesis : ${stages.tesis.display}`
+        ].join("\n");
+      }
+
+      function buildKetercapaianHtml(stages) {
+        const lines = [
+          ["Kolokium", stages.kolokium],
+          ["Semhas", stages.semhas],
+          ["Publikasi", stages.publikasi],
+          ["Tesis", stages.tesis]
+        ];
+        return lines.map(([label, st]) => {
+          const valHtml = st.display
+            ? `<span class="text-sage-700 font-medium">${esc(st.display)}</span>`
+            : "";
+          return `<div class="leading-snug"><span class="font-semibold text-canvas-700">${label} :</span> ${valHtml}</div>`;
+        }).join("");
+      }
+
+      function hydrateData(csvText) {
+        const { headers, items: parsed } = parseCsv(csvText);
+        const rows = [];
+        const byNim = new Map();
+        const lecturerTotals = new Map();
+
+        const hasJudulCol = headers.some((h) => JUDUL_HEADERS.includes(h) || h.includes("judul"));
+        if (headers.length && !hasJudulCol) {
+          console.info("[Magpet Dashboard] Kolom 'Judul Penelitian' belum ditemukan di header CSV:", headers);
+        }
+
+        const hasKendalaCol = headers.some((h) =>
+          KENDALA_HEADERS.includes(h) || h.includes("kendala") || h.includes("hambatan") || h.includes("permasalahan")
+        );
+        if (headers.length && !hasKendalaCol) {
+          console.info("[Magpet Dashboard] Kolom 'Kendala' belum ditemukan di header CSV:", headers);
+        }
+
+        const addLecturer = (name, isP1, isWisuda) => {
+          if (!name) return;
+          let rec = lecturerTotals.get(name);
+          if (!rec) {
+            rec = {
+              activeP1: 0, activeP2: 0, activeTotal: 0,
+              wisudaP1: 0, wisudaP2: 0, wisudaTotal: 0,
+              p1: 0, p2: 0, total: 0
+            };
+            lecturerTotals.set(name, rec);
+          }
+          if (isWisuda) {
+            if (isP1) rec.wisudaP1++; else rec.wisudaP2++;
+            rec.wisudaTotal++;
+          } else {
+            if (isP1) rec.activeP1++; else rec.activeP2++;
+            rec.activeTotal++;
+          }
+          if (isP1) rec.p1++; else rec.p2++;
+          rec.total++;
+        };
+
+        for (const raw of parsed) {
+          const nim = pick(raw, "nim");
+          const nama = pick(raw, "nama mahasiswa", "nama");
+          if (!nim || !nama) continue;
+
+          const smtNum = parseInt(pick(raw, "semester berjalan", "semester"), 10);
+          const semester = Number.isNaN(smtNum) ? "-" : smtNum;
+          const rawKetercapaian = pick(raw, "ketercapaian");
+          const rawLangkah = pick(raw, "langkah selanjutnya");
+
+          const judul = cleanMeaningful(
+            pickFuzzy(
+              raw,
+              JUDUL_HEADERS,
+              ["judul penelitian", "judul tesis", "judul proposal", "judul"],
+              ["status", "tanggal", "tgl", "acc", "revisi", "catatan"]
+            )
+          );
+
+          const stages = {
+            kolokium: parseStageInfo(
+              pick(raw, "kolokium"),
+              pickFuzzy(raw, STAGE_DATE_HEADERS.kolokium, ["tgl kolokium", "tanggal kolokium"], ["rencana"]),
+              rawKetercapaian,
+              ["kolokium"]
+            ),
+            semhas: parseStageInfo(
+              pick(raw, "semhas", "seminar hasil"),
+              pickFuzzy(raw, STAGE_DATE_HEADERS.semhas, ["tgl semhas", "tanggal semhas", "tanggal seminar hasil"], ["rencana"]),
+              rawKetercapaian,
+              ["semhas", "seminar hasil"]
+            ),
+            publikasi: parseStageInfo(
+              pick(raw, "publikasi"),
+              pickFuzzy(raw, STAGE_DATE_HEADERS.publikasi, ["tgl publikasi", "tanggal publikasi"], ["rencana"]),
+              rawKetercapaian,
+              ["publikasi"]
+            ),
+            tesis: parseStageInfo(
+              pick(raw, "sidang tesis", "tesis"),
+              pickFuzzy(raw, STAGE_DATE_HEADERS.tesis, ["tgl sidang", "tanggal sidang", "tgl tesis", "tanggal tesis"], ["rencana"]),
+              rawKetercapaian,
+              ["sidang tesis", "tesis"]
+            )
+          };
+
+          const allDone = stages.kolokium.done && stages.semhas.done && stages.publikasi.done && stages.tesis.done;
+          const isWisuda = allDone || String(rawLangkah || "").trim().toLowerCase() === "siap wisuda";
+          const nextPhase = isWisuda ? "Siap Wisuda" : getNextPhase(stages);
+
+          const kendala = cleanMeaningful(
+            pickFuzzy(raw, KENDALA_HEADERS, ["kendala", "hambatan", "permasalahan"])
+          );
+
+          const item = {
+            nim,
+            nama,
+            judul,
+            tahunMasuk: extractCohort(nim),
+            p1: pick(raw, "pembimbing 1"),
+            p2: pick(raw, "pembimbing 2"),
+            semester,
+            isOvertime: typeof semester === "number" && semester > 4 && !isWisuda,
+            stages,
+            nextPhase,
+            nextPhaseLow: nextPhase.toLowerCase(),
+            isWisuda,
+            kendala,
+            rencanaKolokium: cleanMeaningful(pick(raw, "rencana kolokium")),
+            rencanaSemhas: cleanMeaningful(pick(raw, "rencana semhas")),
+            rencanaPublikasi: cleanMeaningful(pick(raw, "rencana publikasi")),
+            rencanaSidang: cleanMeaningful(pick(raw, "rencana sidang tesis")),
+            rencanaTesis: cleanMeaningful(pick(raw, "rencana tesis"))
+          };
+
+          item.plans = buildPlans(item);
+          const planSearch = item.plans.map((p) => `${p.label} ${p.detail}`).join(" ");
+          const stageSearch = `${stages.kolokium.display} ${stages.semhas.display} ${stages.publikasi.display} ${stages.tesis.display}`;
+          // Kendala sengaja TIDAK dimasukkan ke indeks pencarian layar agar tetap khusus saat print
+          item._search = `${nim} ${nama} ${judul} ${item.tahunMasuk} ${item.p1} ${item.p2} ${stageSearch} ${isWisuda ? "siap wisuda" : "belum siap wisuda aktif"} ${planSearch}`.toLowerCase();
+
+          rows.push(item);
+          byNim.set(nim, item);
+          addLecturer(item.p1, true, isWisuda);
+          addLecturer(item.p2, false, isWisuda);
+        }
+
+        // Pastikan master array selalu terurut naik berdasarkan NIM
+        rows.sort(compareByNim);
+
+        state.rows = rows;
+        state.byNim = byNim;
+        state.lecturerTotals = lecturerTotals;
+        state.sortedLecturers = [...lecturerTotals.keys()].sort((a, b) => a.localeCompare(b, "id"));
+
+        const years = [...new Set(rows.map((r) => r.tahunMasuk).filter(Boolean))].sort();
+        if (years.length) {
+          dom.cohortFilter.innerHTML =
+            '<option value="">Semua Tahun Masuk</option>' +
+            years.map((y) => `<option value="${esc(y)}">Angkatan ${esc(y)}</option>`).join("");
+          dom.cohortFilter.value = years.includes(state.cohort) ? state.cohort : "";
+        }
+      }
+
+      function getFilteredRows() {
+        const q = state.query.toLowerCase();
+        const phaseLow = state.phase.toLowerCase();
+        return state.rows
+          .filter((r) =>
+            (!state.lecturer || r.p1 === state.lecturer || r.p2 === state.lecturer) &&
+            (!phaseLow || r.nextPhaseLow === phaseLow) &&
+            (!state.status || (state.status === "wisuda" ? r.isWisuda : !r.isWisuda)) &&
+            (!state.cohort || r.tahunMasuk === state.cohort) &&
+            (!q || r._search.includes(q))
+          )
+          .sort(compareByNim);
+      }
+
+      function getActiveLabels() {
+        return [
+          state.lecturer && `Dosen: ${state.lecturer}`,
+          state.status === "aktif" && "Status: Belum Siap Wisuda",
+          state.status === "wisuda" && "Status: Sudah Siap Wisuda",
+          state.phase && `Tahap: ${state.phase}`,
+          state.cohort && `Angkatan: ${state.cohort}`,
+          state.query && `Pencarian: "${state.query}"`
+        ].filter(Boolean);
+      }
+
+      function renderTableHead() {
+        dom.tableHead.innerHTML = `
+          <th class="col-no px-3 py-3 text-center whitespace-nowrap">No</th>
+          <th class="col-nim px-3 py-3 whitespace-nowrap" title="Selalu diurutkan berdasarkan NIM (naik)">NIM <span class="text-navy-500">↑</span></th>
+          <th class="col-nama px-3.5 py-3">Nama Mahasiswa</th>
+          <th class="col-judul px-3.5 py-3">Judul Penelitian</th>
+          <th class="col-p1 px-3 py-3">Pembimbing 1</th>
+          <th class="col-p2 px-3 py-3">Pembimbing 2</th>
+          <th class="col-smt px-3 py-3 text-center whitespace-nowrap">Smt</th>
+          <th class="col-ketercapaian px-3.5 py-3">Ketercapaian</th>
+          <th class="col-rencana px-3.5 py-3">Rencana</th>
+          <th class="col-kendala print-only-col px-3.5 py-3">Kendala</th>
+        `;
+      }
+
+      function renderKpis() {
+        const total = state.rows.length;
+        const wisuda = state.rows.filter((r) => r.isWisuda).length;
+        const aktif = total - wisuda;
+        const overtime = state.rows.filter((r) => r.isOvertime).length;
+
+        const cards = [
+          {
+            label: "Total Mahasiswa", value: total, sub: "Semua data tercatat",
+            cls: "bg-white border-canvas-200 hover:border-navy-300", valCls: "text-navy-900",
+            action: "all", active: !state.status && !state.phase
+          },
+          {
+            label: "Belum Siap Wisuda", value: aktif, sub: "Mahasiswa aktif bimbingan",
+            cls: "bg-white border-navy-200/80 hover:border-navy-400", valCls: "text-navy-700",
+            action: "aktif", active: state.status === "aktif"
+          },
+          {
+            label: "Siap Wisuda", value: wisuda, sub: "Seluruh tahap terpenuhi",
+            cls: "bg-sage-50/70 border-sage-100 hover:border-sage-600/50", valCls: "text-sage-700",
+            action: "wisuda", active: state.status === "wisuda"
+          },
+          {
+            label: "Melewati Sem. 4", value: overtime, sub: "Aktif di atas 4 semester",
+            cls: overtime ? "bg-amberSoft-50/80 border-amberSoft-100" : "bg-white border-canvas-200",
+            valCls: overtime ? "text-amberSoft-700" : "text-canvas-700",
+            action: "", active: false
+          }
+        ];
+
+        dom.kpiGrid.innerHTML = cards.map((c) => {
+          const ring = c.active ? "ring-2 ring-navy-600/30 border-navy-500" : "";
+          const clickable = c.action ? "cursor-pointer transition-all hover:shadow-sm text-left" : "text-left";
+          const tag = c.action ? "button" : "div";
+          const attr = c.action ? `type="button" data-kpi-status="${c.action}"` : "";
+          return `
+            <${tag} ${attr} class="rounded-2xl border p-4 sm:p-5 shadow-xs ${c.cls} ${ring} ${clickable}">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500">${esc(c.label)}</div>
+              <div class="text-2xl sm:text-3xl font-extrabold mt-1 ${c.valCls}">${c.value}</div>
+              <div class="text-[11px] text-canvas-500 mt-0.5">${esc(c.sub)}</div>
+            </${tag}>
+          `;
+        }).join("");
+      }
+
+      function renderPhases() {
+        const counts = Object.create(null);
+        for (const p of PHASES) counts[p.low] = 0;
+        for (const r of state.rows) {
+          if (counts[r.nextPhaseLow] !== undefined) counts[r.nextPhaseLow]++;
+        }
+        const total = Math.max(state.rows.length, 1);
+
+        dom.phaseGrid.innerHTML = PHASES.map((p) => {
+          const count = counts[p.low] || 0;
+          const pct = Math.round((count / total) * 100);
+          const isActive = state.phase.toLowerCase() === p.low;
+          return `
+            <button
+              type="button"
+              data-phase="${esc(p.key)}"
+              class="text-left rounded-2xl border p-3.5 transition-all cursor-pointer ${
+                isActive
+                  ? "bg-navy-800 border-navy-800 text-white shadow-md"
+                  : "bg-white border-canvas-200 hover:border-navy-300 hover:shadow-sm text-canvas-900"
+              }"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold ${isActive ? "text-navy-100" : "text-canvas-600"}">${esc(p.label)}</span>
+                <span class="w-2.5 h-2.5 rounded-full ${isActive ? "bg-amber-300" : p.color} shrink-0"></span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mt-1.5">
+                <span class="text-2xl font-extrabold">${count}</span>
+                <span class="text-[11px] ${isActive ? "text-navy-200" : "text-canvas-500"}">(${pct}%)</span>
+              </div>
+              <div class="mt-2.5 h-1.5 w-full rounded-full ${isActive ? "bg-white/20" : "bg-canvas-100"} overflow-hidden">
+                <div class="h-full rounded-full ${isActive ? "bg-amber-300" : p.color}" style="width:${pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderLecturerChipGroup(title, list, mode, badgeCls, dotCls, emptyText) {
+        const items = list.map((name) => {
+          const rec = state.lecturerTotals.get(name);
+          const count = mode === "wisuda" ? rec.wisudaTotal : rec.activeTotal;
+          const p1 = mode === "wisuda" ? rec.wisudaP1 : rec.activeP1;
+          const p2 = mode === "wisuda" ? rec.wisudaP2 : rec.activeP2;
+          return { name, count, p1, p2 };
+        }).filter((x) => x.count > 0);
+
+        const headHtml = `
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-canvas-700 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${dotCls}"></span>
+              ${esc(title)}
+            </h3>
+            <span class="text-[11px] text-canvas-500">${items.length} dosen</span>
+          </div>
+        `;
+
+        if (!items.length) {
+          return `<div>${headHtml}<p class="text-xs text-canvas-500 italic">${esc(emptyText)}</p></div>`;
+        }
+
+        const chipsHtml = items.map((x) => {
+          const isSelected = state.lecturer === x.name && state.status === mode;
+          const activeStyle = mode === "wisuda"
+            ? "bg-sage-700 border-sage-700 text-white shadow-sm"
+            : "bg-navy-700 border-navy-700 text-white shadow-sm";
+          const idleStyle = "bg-white border-canvas-200 text-canvas-800 hover:border-navy-300 hover:bg-navy-50/60";
+          const countStyle = isSelected ? "bg-white/20 text-white" : badgeCls;
+
+          return `
+            <button
+              type="button"
+              data-lecturer="${esc(x.name)}"
+              data-lecturer-status="${mode}"
+              title="Pembimbing 1: ${x.p1} · Pembimbing 2: ${x.p2}"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${isSelected ? activeStyle : idleStyle}"
+            >
+              <span>${esc(x.name)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${countStyle}">${x.count}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `<div>${headHtml}<div class="flex flex-wrap gap-2">${chipsHtml}</div></div>`;
+      }
+
+      function renderLecturers() {
+        const totalDosen = state.sortedLecturers.length;
+        const mhsAktif = state.rows.filter((r) => !r.isWisuda).length;
+        const mhsWisuda = state.rows.filter((r) => r.isWisuda).length;
+        dom.lecturerStats.textContent = `${totalDosen} dosen · ${mhsAktif} mhs aktif · ${mhsWisuda} siap wisuda`;
+
+        for (const btn of dom.lecturerScopeGroup.querySelectorAll("button")) {
+          const active = btn.dataset.scope === state.lecturerScope;
+          btn.className = active
+            ? "px-2.5 py-1 rounded-lg bg-navy-700 text-white transition-colors cursor-pointer"
+            : "px-2.5 py-1 rounded-lg text-canvas-600 hover:text-navy-700 transition-colors cursor-pointer";
+        }
+
+        const activeBlock = renderLecturerChipGroup(
+          "Bimbingan Aktif (Belum Siap Wisuda)",
+          state.sortedLecturers,
+          "aktif",
+          "bg-navy-100 text-navy-800",
+          "bg-navy-600",
+          "Tidak ada mahasiswa aktif bimbingan."
+        );
+        const wisudaBlock = renderLecturerChipGroup(
+          "Sudah Siap Wisuda",
+          state.sortedLecturers,
+          "wisuda",
+          "bg-sage-100 text-sage-700",
+          "bg-sage-600",
+          "Belum ada mahasiswa siap wisuda."
+        );
+
+        if (state.lecturerScope === "aktif") {
+          dom.lecturerChips.innerHTML = activeBlock;
+        } else if (state.lecturerScope === "wisuda") {
+          dom.lecturerChips.innerHTML = wisudaBlock;
+        } else {
+          dom.lecturerChips.innerHTML = `
+            <div class="space-y-4">
+              ${activeBlock}
+              <div class="pt-4 border-t border-canvas-100">
+                ${wisudaBlock}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderChartSection(title, mode, maxVal, dotCls, p1BarCls, p2BarCls, emptyText) {
+        const list = state.sortedLecturers.map((name) => {
+          const rec = state.lecturerTotals.get(name);
+          const p1 = mode === "wisuda" ? rec.wisudaP1 : rec.activeP1;
+          const p2 = mode === "wisuda" ? rec.wisudaP2 : rec.activeP2;
+          const total = mode === "wisuda" ? rec.wisudaTotal : rec.activeTotal;
+          return { name, p1, p2, total };
+        }).filter((x) => x.total > 0);
+
+        if (state.chartSort === "total") {
+          list.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "id"));
+        } else {
+          list.sort((a, b) => a.name.localeCompare(b.name, "id"));
+        }
+
+        const header = `
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-canvas-200/80">
+            <h4 class="text-xs font-bold text-navy-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${dotCls}"></span>
+              ${esc(title)}
+            </h4>
+            <span class="text-[11px] font-medium text-canvas-500">${list.length} dosen</span>
+          </div>
+        `;
+
+        if (!list.length) {
+          return `<div class="bg-white border border-canvas-200 rounded-2xl p-4">${header}<p class="text-xs text-canvas-500 italic">${esc(emptyText)}</p></div>`;
+        }
+
+        const rowsHtml = list.map((item) => {
+          const w1 = (item.p1 / maxVal) * 100;
+          const w2 = (item.p2 / maxVal) * 100;
+          const isSelected = state.lecturer === item.name && state.status === mode;
+          return `
+            <button
+              type="button"
+              data-lecturer="${esc(item.name)}"
+              data-lecturer-status="${mode}"
+              class="w-full text-left rounded-xl px-2.5 py-2 transition-colors cursor-pointer ${
+                isSelected ? "bg-navy-100/80 ring-1 ring-navy-400" : "hover:bg-canvas-100/80"
+              }"
+            >
+              <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                <span class="font-medium text-canvas-800 truncate">${esc(item.name)}</span>
+                <span class="shrink-0 font-mono text-[11px] text-canvas-600">
+                  P1:${item.p1} · P2:${item.p2} <strong class="text-navy-900 ml-1">${item.total}</strong>
+                </span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-canvas-100 overflow-hidden flex">
+                ${item.p1 ? `<div class="${p1BarCls} h-full" style="width:${w1}%"></div>` : ""}
+                ${item.p2 ? `<div class="${p2BarCls} h-full" style="width:${w2}%"></div>` : ""}
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white border border-canvas-200 rounded-2xl p-4">
+            ${header}
+            <div class="space-y-1.5 max-h-80 overflow-y-auto custom-scroll pr-1">${rowsHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderLecturerChart() {
+        for (const btn of dom.chartSortGroup.querySelectorAll("button")) {
+          const active = btn.dataset.chartSort === state.chartSort;
+          btn.className = active
+            ? "px-2.5 py-1 rounded-lg bg-navy-700 text-white transition-colors cursor-pointer"
+            : "px-2.5 py-1 rounded-lg text-canvas-600 hover:text-navy-700 transition-colors cursor-pointer";
+        }
+
+        if (!state.chartExpanded) return;
+
+        let maxActive = 1;
+        let maxWisuda = 1;
+        for (const rec of state.lecturerTotals.values()) {
+          if (rec.activeTotal > maxActive) maxActive = rec.activeTotal;
+          if (rec.wisudaTotal > maxWisuda) maxWisuda = rec.wisudaTotal;
+        }
+        const sharedMax = Math.max(maxActive, maxWisuda, 1);
+
+        if (state.lecturerScope === "aktif") {
+          dom.lecturerChartBody.innerHTML = renderChartSection(
+            "Belum Siap Wisuda (Bimbingan Aktif)", "aktif", maxActive,
+            "bg-navy-700", "bg-navy-700", "bg-sky-400",
+            "Tidak ada mahasiswa aktif bimbingan."
+          );
+        } else if (state.lecturerScope === "wisuda") {
+          dom.lecturerChartBody.innerHTML = renderChartSection(
+            "Sudah Siap Wisuda", "wisuda", maxWisuda,
+            "bg-sage-700", "bg-sage-700", "bg-emerald-300",
+            "Belum ada mahasiswa siap wisuda."
+          );
+        } else {
+          dom.lecturerChartBody.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${renderChartSection(
+                "Belum Siap Wisuda (Bimbingan Aktif)", "aktif", sharedMax,
+                "bg-navy-700", "bg-navy-700", "bg-sky-400",
+                "Tidak ada mahasiswa aktif bimbingan."
+              )}
+              ${renderChartSection(
+                "Sudah Siap Wisuda", "wisuda", sharedMax,
+                "bg-sage-700", "bg-sage-700", "bg-emerald-300",
+                "Belum ada mahasiswa siap wisuda."
+              )}
+            </div>
+          `;
+        }
+      }
+
+      function renderActiveFilters() {
+        const labels = getActiveLabels();
+        if (!labels.length) {
+          dom.activeFiltersBar.classList.add("hidden");
+          dom.activeFiltersBar.classList.remove("flex");
+          dom.activeFiltersBar.innerHTML = "";
+          return;
+        }
+        dom.activeFiltersBar.classList.remove("hidden");
+        dom.activeFiltersBar.classList.add("flex");
+        dom.activeFiltersBar.innerHTML =
+          '<span class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500 mr-1">Filter aktif:</span>' +
+          labels.map((l) => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-navy-100 text-navy-800">${esc(l)}</span>`).join("") +
+          '<button type="button" id="clearFiltersInline" class="text-xs font-semibold text-roseSoft-600 hover:underline ml-1 cursor-pointer">Hapus semua</button>';
+
+        $("clearFiltersInline")?.addEventListener("click", resetFilters);
+      }
+
+      function updatePrintMeta(count) {
+        const labels = getActiveLabels();
+        const now = new Date().toLocaleString("id-ID", {
+          day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+        dom.printTimestamp.textContent = `Dicetak: ${now}`;
+        dom.printCount.textContent = `Jumlah data: ${count} mahasiswa`;
+        dom.printFilterSummary.textContent = labels.length ? labels.join(" · ") : "Semua Mahasiswa";
+      }
+
+      function renderTable() {
+        const filtered = getFilteredRows();
+        dom.printBtn.disabled = filtered.length === 0;
+        dom.tableCaption.textContent = filtered.length === state.rows.length
+          ? `Semua Mahasiswa (${filtered.length})`
+          : `Hasil Penyaringan (${filtered.length} dari ${state.rows.length})`;
+
+        updatePrintMeta(filtered.length);
+        renderActiveFilters();
+
+        if (!state.rows.length) {
+          dom.tableBody.innerHTML = `<tr><td colspan="10" class="px-6 py-12 text-center text-sm text-canvas-500">Belum ada data mahasiswa yang dapat ditampilkan.</td></tr>`;
+          return;
+        }
+
+        if (!filtered.length) {
+          dom.tableBody.innerHTML = `<tr><td colspan="10" class="px-6 py-12 text-center text-sm text-canvas-500">Tidak ada mahasiswa yang sesuai dengan filter atau pencarian saat ini.</td></tr>`;
+          return;
+        }
+
+        dom.tableBody.innerHTML = filtered.map((r, idx) => {
+          const rencanaHtml = r.plans.length
+            ? `<div class="space-y-1 text-xs leading-snug">${r.plans.map((p) => `<div><span class="font-semibold text-navy-700">${esc(p.label)}:</span> <span class="text-canvas-700">${esc(p.detail)}</span></div>`).join("")}</div>`
+            : "";
+
+          const judulHtml = r.judul
+            ? `<div class="text-xs text-canvas-800 leading-snug">${esc(r.judul)}</div>`
+            : "";
+
+          const statusBadge = r.isWisuda
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-100 text-sage-700">Siap Wisuda</span>`
+            : "";
+
+          const smtBadge = r.isOvertime
+            ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-bold bg-amberSoft-100 text-amberSoft-700" title="Melewati semester 4">${esc(r.semester)}</span>`
+            : `<span class="font-semibold text-canvas-800">${esc(r.semester)}</span>`;
+
+          return `
+            <tr data-nim="${esc(r.nim)}" class="hover:bg-navy-50/40 transition-colors cursor-pointer">
+              <td class="px-3 py-3 text-center text-xs text-canvas-500 align-top">${idx + 1}</td>
+              <td class="px-3 py-3 font-mono text-xs text-canvas-700 whitespace-nowrap align-top">${esc(r.nim)}</td>
+              <td class="px-3.5 py-3 align-top">
+                <div class="font-semibold text-navy-900 leading-snug">${esc(r.nama)}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  ${r.tahunMasuk ? `<span class="text-[11px] text-canvas-500">Angkatan ${esc(r.tahunMasuk)}</span>` : ""}
+                  ${statusBadge}
+                </div>
+              </td>
+              <td class="px-3.5 py-3 align-top min-w-[200px] max-w-[320px]">${judulHtml}</td>
+              <td class="px-3 py-3 text-xs text-canvas-700 align-top">${esc(r.p1 || "-")}</td>
+              <td class="px-3 py-3 text-xs text-canvas-700 align-top">${esc(r.p2 || "-")}</td>
+              <td class="px-3 py-3 text-center align-top">${smtBadge}</td>
+              <td class="px-3.5 py-3 text-xs whitespace-nowrap align-top space-y-0.5">${buildKetercapaianHtml(r.stages)}</td>
+              <td class="px-3.5 py-3 align-top min-w-[160px]">${rencanaHtml}</td>
+              <td class="print-only-col kendala-cell px-3.5 py-3 text-xs text-canvas-800 align-top"></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderAll() {
+        renderKpis();
+        renderPhases();
+        renderLecturers();
+        renderLecturerChart();
+        renderTable();
+      }
+
+      function resetFilters() {
+        state.lecturer = "";
+        state.phase = "";
+        state.status = "";
+        state.cohort = "";
+        state.query = "";
+        state.lecturerScope = "split";
+        dom.statusFilter.value = "";
+        dom.cohortFilter.value = "";
+        dom.searchInput.value = "";
+        renderAll();
+      }
+
+      // Ringkasan WhatsApp (menyertakan Judul Penelitian, tanpa Langkah Selanjutnya / Tenggat Normal / Kendala)
+      function buildWaText(student) {
+        const lines = [
+          `*RINGKASAN PROGRES STUDI*`,
+          `Nama : ${student.nama}`,
+          `NIM : ${student.nim}`
+        ];
+        if (student.tahunMasuk) lines.push(`Angkatan : ${student.tahunMasuk}`);
+        if (student.judul) lines.push(`Judul Penelitian : ${student.judul}`);
+        lines.push(`Semester Berjalan : ${student.semester}`);
+        lines.push(`Pembimbing 1 : ${student.p1 || "-"}`);
+        lines.push(`Pembimbing 2 : ${student.p2 || "-"}`);
+        if (student.isWisuda) lines.push(`Status : Siap Wisuda`);
+
+        lines.push("", "*Ketercapaian:*", buildKetercapaianPlain(student.stages));
+
+        if (student.plans.length) {
+          lines.push("", "*Rencana:*");
+          for (const p of student.plans) lines.push(`- ${p.label}: ${p.detail}`);
+        }
+        return lines.join("\n");
+      }
+
+      function renderModalBody() {
+        const s = state.activeStudent;
+        if (!s) return;
+
+        const rencanaBlock = s.plans.length
+          ? `<div class="space-y-1.5 text-sm">${s.plans.map((p) => `<div class="bg-canvas-50 rounded-xl px-3.5 py-2 border border-canvas-100"><span class="font-semibold text-navy-800">${esc(p.label)}:</span> <span class="text-canvas-700">${esc(p.detail)}</span></div>`).join("")}</div>`
+          : `<p class="text-xs text-canvas-500 italic">Belum ada rencana tercatat.</p>`;
+
+        const waPreview = state.showWaPreview
+          ? `
+            <div class="pt-3 border-t border-canvas-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2">Pratinjau Teks WhatsApp</div>
+              <pre class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-xs text-canvas-800 whitespace-pre-wrap font-sans leading-relaxed">${esc(buildWaText(s))}</pre>
+            </div>
+          `
+          : "";
+
+        dom.modalBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-canvas-50 rounded-2xl p-3.5 border border-canvas-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500">Pembimbing 1</div>
+              <div class="font-semibold text-navy-900 mt-0.5">${esc(s.p1 || "-")}</div>
+            </div>
+            <div class="bg-canvas-50 rounded-2xl p-3.5 border border-canvas-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500">Pembimbing 2</div>
+              <div class="font-semibold text-navy-900 mt-0.5">${esc(s.p2 || "-")}</div>
+            </div>
+            <div class="bg-canvas-50 rounded-2xl p-3.5 border border-canvas-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500">Semester Berjalan</div>
+              <div class="font-bold mt-0.5 ${s.isOvertime ? "text-amberSoft-700" : "text-navy-900"}">
+                Semester ${esc(s.semester)}${s.isOvertime ? " (Melewati Sem. 4)" : ""}
+              </div>
+            </div>
+            <div class="bg-canvas-50 rounded-2xl p-3.5 border border-canvas-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-canvas-500">Status</div>
+              <div class="font-bold mt-0.5 ${s.isWisuda ? "text-sage-700" : "text-navy-800"}">
+                ${s.isWisuda ? "Siap Wisuda" : "Belum Siap Wisuda"}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2">Judul Penelitian</h4>
+            <div class="bg-navy-50/50 rounded-2xl p-4 border border-navy-100 text-sm text-navy-900 leading-relaxed">
+              ${s.judul ? esc(s.judul) : `<span class="text-xs text-canvas-500 italic">Belum ada judul penelitian tercatat.</span>`}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2">Ketercapaian</h4>
+            <div class="bg-white rounded-2xl p-4 border border-canvas-200 text-sm space-y-1">
+              ${buildKetercapaianHtml(s.stages)}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2">Rencana</h4>
+            ${rencanaBlock}
+          </div>
+
+          ${waPreview}
+        `;
+
+        dom.toggleWaPreviewBtn.textContent = state.showWaPreview
+          ? "Sembunyikan pratinjau teks WhatsApp"
+          : "Lihat pratinjau teks WhatsApp";
+      }
+
+      function openStudentModal(nim) {
+        const student = state.byNim.get(nim);
+        if (!student) return;
+        state.activeStudent = student;
+        state.showWaPreview = false;
+        dom.modalStudentNim.textContent = student.nim;
+        dom.modalStudentCohort.textContent = student.tahunMasuk ? `Angkatan ${student.tahunMasuk}` : "Angkatan -";
+        dom.modalStudentName.textContent = student.nama;
+        dom.copyWaBtnText.textContent = "Salin Ringkasan WhatsApp";
+        renderModalBody();
+        dom.studentModal.classList.remove("hidden");
+        dom.studentModal.classList.add("flex");
+      }
+
+      function closeStudentModal() {
+        dom.studentModal.classList.add("hidden");
+        dom.studentModal.classList.remove("flex");
+        state.activeStudent = null;
+      }
+
+      // Alur Verifikasi Password & Cetak A3 Portrait
+      function openPasswordModal() {
+        dom.passwordError.classList.add("hidden");
+        dom.kaprodiPasswordInput.value = "";
+        dom.kaprodiPasswordInput.type = "password";
+        dom.passwordModal.classList.remove("hidden");
+        dom.passwordModal.classList.add("flex");
+        setTimeout(() => dom.kaprodiPasswordInput.focus(), 50);
+      }
+
+      function closePasswordModal() {
+        dom.passwordModal.classList.add("hidden");
+        dom.passwordModal.classList.remove("flex");
+        dom.kaprodiPasswordInput.value = "";
+        dom.passwordError.classList.add("hidden");
+      }
+
+      function populateKendalaForPrint() {
+        for (const tr of dom.tableBody.querySelectorAll("tr[data-nim]")) {
+          const student = state.byNim.get(tr.dataset.nim);
+          const cell = tr.querySelector(".kendala-cell");
+          if (cell) {
+            cell.textContent = student && student.kendala ? student.kendala : "";
+          }
+        }
+      }
+
+      function clearKendalaAfterPrint() {
+        document.body.classList.remove("print-authorized");
+        for (const cell of dom.tableBody.querySelectorAll(".kendala-cell")) {
+          cell.textContent = "";
+        }
+      }
+
+      function executeAuthorizedPrint() {
+        updatePrintMeta(getFilteredRows().length);
+        populateKendalaForPrint();
+        document.body.classList.add("print-authorized");
+        closePasswordModal();
+        setTimeout(() => {
+          window.print();
+        }, 120);
+      }
+
+      window.addEventListener("afterprint", clearKendalaAfterPrint);
+
+      // Sinkronisasi CSV Google Sheets
+      async function loadData(forceFresh = false) {
+        if (state.activeController) state.activeController.abort();
+        const controller = new AbortController();
+        state.activeController = controller;
+
+        setNotice("");
+
+        if (!forceFresh) {
+          try {
+            const cached = localStorage.getItem(CACHE_KEY);
+            if (cached) {
+              hydrateData(cached);
+              renderAll();
+              dom.syncStatus.textContent = "Menampilkan cache · Memperbarui data...";
+            }
+          } catch (_) { /* abaikan error storage */ }
+        } else {
+          dom.syncStatus.textContent = "Memuat ulang dari spreadsheet...";
+        }
+
+        try {
+          const sep = CSV_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${CSV_URL}${sep}_t=${Date.now()}`, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          if (!text || text.trim().startsWith("<!DOCTYPE")) {
+            throw new Error("Respons bukan CSV valid (pastikan spreadsheet dipublikasikan sebagai CSV).");
+          }
+
+          try { localStorage.setItem(CACHE_KEY, text); } catch (_) { /* abaikan jika penuh */ }
+          hydrateData(text);
+          renderAll();
+
+          const ts = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+          dom.syncStatus.textContent = `Tersinkronisasi pukul ${ts} · ${state.rows.length} mahasiswa`;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          if (state.rows.length) {
+            dom.syncStatus.textContent = `Mode offline (cache) · ${state.rows.length} mahasiswa`;
+            setNotice(`Gagal memperbarui data terbaru dari Google Sheets (${err.message}). Menampilkan data tersimpan terakhir.`);
+          } else {
+            dom.syncStatus.textContent = "Gagal memuat data";
+            dom.tableBody.innerHTML = `<tr><td colspan="10" class="px-6 py-12 text-center text-sm text-roseSoft-700">Gagal mengambil data dari spreadsheet.</td></tr>`;
+            setNotice(`Tidak dapat memuat CSV dari Google Sheets: ${err.message}`);
+          }
+        }
+      }
+
+      // Event Listeners
+      function bindEvents() {
+        dom.resetBtn.addEventListener("click", resetFilters);
+        dom.reloadBtn.addEventListener("click", () => loadData(true));
+
+        dom.kpiGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-kpi-status]");
+          if (!btn) return;
+          const act = btn.dataset.kpiStatus;
+          if (act === "all") {
+            state.status = "";
+            state.phase = "";
+          } else {
+            state.status = state.status === act ? "" : act;
+          }
+          dom.statusFilter.value = state.status;
+          renderAll();
+        });
+
+        dom.phaseGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-phase]");
+          if (!btn) return;
+          const key = btn.dataset.phase;
+          state.phase = state.phase === key ? "" : key;
+          renderAll();
+        });
+
+        dom.lecturerScopeGroup.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-scope]");
+          if (!btn) return;
+          state.lecturerScope = btn.dataset.scope;
+          renderLecturers();
+          renderLecturerChart();
+        });
+
+        dom.toggleChartBtn.addEventListener("click", () => {
+          state.chartExpanded = !state.chartExpanded;
+          dom.toggleChartBtn.setAttribute("aria-expanded", String(state.chartExpanded));
+          dom.lecturerChartPanel.classList.toggle("hidden", !state.chartExpanded);
+          dom.toggleChartChevron.classList.toggle("rotate-180", state.chartExpanded);
+          renderLecturerChart();
+        });
+
+        dom.chartSortGroup.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-chart-sort]");
+          if (!btn) return;
+          state.chartSort = btn.dataset.chartSort;
+          renderLecturerChart();
+        });
+
+        const handleLecturerClick = (e) => {
+          const btn = e.target.closest("[data-lecturer]");
+          if (!btn) return;
+          const name = btn.dataset.lecturer;
+          const status = btn.dataset.lecturerStatus || "";
+          if (state.lecturer === name && state.status === status) {
+            state.lecturer = "";
+            state.status = "";
+          } else {
+            state.lecturer = name;
+            state.status = status;
+          }
+          dom.statusFilter.value = state.status;
+          renderAll();
+        };
+        dom.lecturerChips.addEventListener("click", handleLecturerClick);
+        dom.lecturerChartBody.addEventListener("click", handleLecturerClick);
+
+        dom.statusFilter.addEventListener("change", (e) => {
+          state.status = e.target.value;
+          renderAll();
+        });
+        dom.cohortFilter.addEventListener("change", (e) => {
+          state.cohort = e.target.value;
+          renderTable();
+        });
+        dom.searchInput.addEventListener("input", (e) => {
+          state.query = e.target.value.trim();
+          renderTable();
+        });
+
+        dom.tableBody.addEventListener("click", (e) => {
+          if (window.getSelection && window.getSelection().toString().length > 0) return;
+          const tr = e.target.closest("tr[data-nim]");
+          if (!tr) return;
+          openStudentModal(tr.dataset.nim);
+        });
+
+        // Modal Mahasiswa
+        dom.closeModalBtn.addEventListener("click", closeStudentModal);
+        dom.cancelModalBtn.addEventListener("click", closeStudentModal);
+        dom.studentModal.addEventListener("click", (e) => {
+          if (e.target === dom.studentModal) closeStudentModal();
+        });
+        dom.toggleWaPreviewBtn.addEventListener("click", () => {
+          state.showWaPreview = !state.showWaPreview;
+          renderModalBody();
+        });
+        dom.copyWaBtn.addEventListener("click", async () => {
+          if (!state.activeStudent) return;
+          const text = buildWaText(state.activeStudent);
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          dom.copyWaBtnText.textContent = "Berhasil Disalin!";
+          setTimeout(() => { dom.copyWaBtnText.textContent = "Salin Ringkasan WhatsApp"; }, 1800);
+        });
+
+        // Print dengan Password Kaprodi
+        dom.printBtn.addEventListener("click", () => {
+          if (!getFilteredRows().length) return;
+          openPasswordModal();
+        });
+        dom.closePwModalBtn.addEventListener("click", closePasswordModal);
+        dom.cancelPwModalBtn.addEventListener("click", closePasswordModal);
+        dom.passwordModal.addEventListener("click", (e) => {
+          if (e.target === dom.passwordModal) closePasswordModal();
+        });
+        dom.togglePwVisibilityBtn.addEventListener("click", () => {
+          dom.kaprodiPasswordInput.type = dom.kaprodiPasswordInput.type === "password" ? "text" : "password";
+          dom.kaprodiPasswordInput.focus();
+        });
+        dom.passwordForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (verifyKaprodiPassword(dom.kaprodiPasswordInput.value)) {
+            executeAuthorizedPrint();
+          } else {
+            dom.passwordError.classList.remove("hidden");
+            dom.kaprodiPasswordInput.select();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (!dom.passwordModal.classList.contains("hidden")) closePasswordModal();
+            else if (!dom.studentModal.classList.contains("hidden")) closeStudentModal();
+          }
+        });
+      }
+
+      renderTableHead();
+      bindEvents();
+      loadData(false);
+    })();
+  </script>
+</body>
+</html>
