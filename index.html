@@ -45,7 +45,7 @@
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #fff !important; color: #111726 !important; font-size: 9.5pt !important; }
+      body { background: #fff !important; color: #111726 !important; font-size: 9pt !important; }
       .no-print { display: none !important; }
 
       /* Pengaman: blokir cetak langsung (Ctrl+P) sebelum password Kaprodi diverifikasi */
@@ -59,27 +59,30 @@
       .print-container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .print-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
       .print-table-wrap { overflow: visible !important; }
-      table.print-table { width: 100% !important; border-collapse: collapse !important; font-size: 8.5pt !important; table-layout: fixed !important; }
+      table.print-table { width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; table-layout: fixed !important; }
       table.print-table thead { display: table-header-group !important; }
       table.print-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
       table.print-table th, table.print-table td {
         border: 1px solid #cbd4e4 !important;
-        padding: 5px 7px !important;
+        padding: 4px 5px !important;
+        min-width: 0 !important;
+        max-width: none !important;
         white-space: normal !important;
         word-wrap: break-word !important;
         overflow-wrap: break-word !important;
         vertical-align: top !important;
       }
       table.print-table th { background-color: #e3eaf6 !important; color: #0a163d !important; font-weight: 700 !important; }
-      table.print-table th.col-no { width: 3.5% !important; text-align: center !important; }
+      table.print-table th.col-no { width: 3% !important; text-align: center !important; }
       table.print-table th.col-nim { width: 9% !important; }
-      table.print-table th.col-nama { width: 13.5% !important; }
-      table.print-table th.col-p1 { width: 11.5% !important; }
-      table.print-table th.col-p2 { width: 11.5% !important; }
-      table.print-table th.col-smt { width: 4% !important; text-align: center !important; }
-      table.print-table th.col-ketercapaian { width: 17% !important; }
-      table.print-table th.col-rencana { width: 14% !important; }
-      table.print-table th.col-kendala { width: 16% !important; }
+      table.print-table th.col-nama { width: 11.5% !important; }
+      table.print-table th.col-judul { width: 15% !important; }
+      table.print-table th.col-p1 { width: 9% !important; }
+      table.print-table th.col-p2 { width: 9% !important; }
+      table.print-table th.col-smt { width: 3.5% !important; text-align: center !important; }
+      table.print-table th.col-ketercapaian { width: 15.5% !important; }
+      table.print-table th.col-rencana { width: 11.5% !important; }
+      table.print-table th.col-kendala { width: 13% !important; }
     }
   </style>
 </head>
@@ -118,6 +121,7 @@
       <div class="mt-2.5 pt-2 border-t border-canvas-200 text-[10px] text-canvas-700">
         <span class="font-semibold text-navy-800">Filter Aktif:</span>
         <span id="printFilterSummary">Semua Mahasiswa</span>
+        <span class="ml-2 text-canvas-500">(Diurutkan berdasarkan NIM)</span>
       </div>
     </div>
 
@@ -193,7 +197,7 @@
       <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
     </section>
 
-    <!-- Bagian 1: Fase Berikutnya (otomatis dihitung dari kolom Ketercapaian yang masih kosong) -->
+    <!-- Bagian 1: Ringkasan Tahap Ketercapaian -->
     <section class="no-print mb-7" aria-labelledby="heading-fase">
       <div class="flex items-center justify-between mb-3">
         <h2 id="heading-fase" class="text-xs font-bold uppercase tracking-wider text-navy-700 flex items-center gap-2">
@@ -288,7 +292,7 @@
             <div>
               <h2 id="tableCaption" class="text-sm sm:text-base font-bold text-navy-800">Semua Mahasiswa</h2>
               <p class="text-xs text-canvas-500 mt-0.5">
-                Klik baris mahasiswa untuk membuka detail &amp; salin ringkasan WhatsApp. Cetak A3 Portrait dilindungi password Kaprodi.
+                Selalu diurutkan berdasarkan NIM. Klik baris mahasiswa untuk detail &amp; salin ringkasan WhatsApp. Cetak A3 Portrait dilindungi password Kaprodi.
               </p>
             </div>
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
@@ -315,7 +319,7 @@
                 <input
                   id="searchInput"
                   type="search"
-                  placeholder="Cari nama, NIM, dosen, rencana..."
+                  placeholder="Cari nama, NIM, judul, dosen..."
                   aria-label="Cari mahasiswa"
                   class="w-full pl-10 pr-3.5 py-2 text-sm rounded-xl border border-canvas-200 bg-white text-canvas-900 placeholder-canvas-500 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-600"
                 />
@@ -343,7 +347,7 @@
             </thead>
             <tbody id="tableBody" class="divide-y divide-canvas-100">
               <tr>
-                <td colspan="9" class="px-6 py-12 text-center text-sm text-canvas-500">
+                <td colspan="10" class="px-6 py-12 text-center text-sm text-canvas-500">
                   Mengambil data terbaru dari spreadsheet...
                 </td>
               </tr>
@@ -535,7 +539,7 @@
       "use strict";
 
       const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRNYCklxTRvwKVF-EXwR6vn_EnMOmWzv7hJ6jBxfXG3oT-NFN3hXWZFQX4DaPknbobuSp1BBMYV_Wfc/pub?gid=513739266&single=true&output=csv";
-      const CACHE_KEY = "magpet_undip_csv_cache_v3";
+      const CACHE_KEY = "magpet_undip_csv_cache_v4";
 
       // ============================================================
       // KONFIGURASI PASSWORD CETAK KAPRODI
@@ -548,6 +552,18 @@
       const TEMP_PLAIN_PASSWORD = "KaprodiMagpet2026";
 
       // Variasi nama header kolom di spreadsheet (huruf kecil)
+      const JUDUL_HEADERS = [
+        "judul penelitian mahasiswa",
+        "judul penelitian",
+        "judul tesis",
+        "judul proposal",
+        "judul riset",
+        "judul",
+        "topik penelitian",
+        "topik tesis",
+        "topik"
+      ];
+
       const STAGE_DATE_HEADERS = {
         kolokium: ["tanggal kolokium", "tgl kolokium", "tgl. kolokium", "kolokium tanggal", "tanggal pelaksanaan kolokium"],
         semhas: ["tanggal semhas", "tgl semhas", "tgl. semhas", "tanggal seminar hasil", "tgl seminar hasil", "semhas tanggal"],
@@ -576,6 +592,16 @@
       const PENDING_MARKERS = new Set([
         "proses", "on progress", "berlangsung", "menunggu", "rencana", "draft", "revisi"
       ]);
+
+      // Urut selalu naik berdasarkan NIM (tie-break berdasarkan nama)
+      function compareByNim(a, b) {
+        const nimCmp = String(a.nim ?? "").localeCompare(String(b.nim ?? ""), "id", {
+          numeric: true,
+          sensitivity: "base"
+        });
+        if (nimCmp !== 0) return nimCmp;
+        return String(a.nama ?? "").localeCompare(String(b.nama ?? ""), "id");
+      }
 
       // SHA-256 pure JS (berfungsi baik di https:// maupun file:// lokal)
       function sha256(str) {
@@ -827,7 +853,6 @@
         return s;
       }
 
-      // Ekstrak tanggal per tahap dari teks kolom "Ketercapaian" jika tersedia
       function extractDateFromKetercapaian(text, aliases) {
         const raw = String(text ?? "");
         if (!raw) return "";
@@ -898,12 +923,11 @@
         return plans;
       }
 
-      function getNextPhase(stages, rawLangkah) {
+      function getNextPhase(stages) {
         if (!stages.kolokium.done) return "Kolokium";
         if (!stages.semhas.done) return "Semhas";
         if (!stages.publikasi.done) return "Publikasi";
         if (!stages.tesis.done) return "Sidang Tesis";
-        if (String(rawLangkah || "").trim().toLowerCase() === "siap wisuda") return "Siap Wisuda";
         return "Siap Wisuda";
       }
 
@@ -936,6 +960,11 @@
         const rows = [];
         const byNim = new Map();
         const lecturerTotals = new Map();
+
+        const hasJudulCol = headers.some((h) => JUDUL_HEADERS.includes(h) || h.includes("judul"));
+        if (headers.length && !hasJudulCol) {
+          console.info("[Magpet Dashboard] Kolom 'Judul Penelitian' belum ditemukan di header CSV:", headers);
+        }
 
         const hasKendalaCol = headers.some((h) =>
           KENDALA_HEADERS.includes(h) || h.includes("kendala") || h.includes("hambatan") || h.includes("permasalahan")
@@ -976,6 +1005,15 @@
           const rawKetercapaian = pick(raw, "ketercapaian");
           const rawLangkah = pick(raw, "langkah selanjutnya");
 
+          const judul = cleanMeaningful(
+            pickFuzzy(
+              raw,
+              JUDUL_HEADERS,
+              ["judul penelitian", "judul tesis", "judul proposal", "judul"],
+              ["status", "tanggal", "tgl", "acc", "revisi", "catatan"]
+            )
+          );
+
           const stages = {
             kolokium: parseStageInfo(
               pick(raw, "kolokium"),
@@ -1005,7 +1043,7 @@
 
           const allDone = stages.kolokium.done && stages.semhas.done && stages.publikasi.done && stages.tesis.done;
           const isWisuda = allDone || String(rawLangkah || "").trim().toLowerCase() === "siap wisuda";
-          const nextPhase = isWisuda ? "Siap Wisuda" : getNextPhase(stages, rawLangkah);
+          const nextPhase = isWisuda ? "Siap Wisuda" : getNextPhase(stages);
 
           const kendala = cleanMeaningful(
             pickFuzzy(raw, KENDALA_HEADERS, ["kendala", "hambatan", "permasalahan"])
@@ -1014,6 +1052,7 @@
           const item = {
             nim,
             nama,
+            judul,
             tahunMasuk: extractCohort(nim),
             p1: pick(raw, "pembimbing 1"),
             p2: pick(raw, "pembimbing 2"),
@@ -1035,13 +1074,16 @@
           const planSearch = item.plans.map((p) => `${p.label} ${p.detail}`).join(" ");
           const stageSearch = `${stages.kolokium.display} ${stages.semhas.display} ${stages.publikasi.display} ${stages.tesis.display}`;
           // Kendala sengaja TIDAK dimasukkan ke indeks pencarian layar agar tetap khusus saat print
-          item._search = `${nim} ${nama} ${item.tahunMasuk} ${item.p1} ${item.p2} ${stageSearch} ${isWisuda ? "siap wisuda" : "belum siap wisuda aktif"} ${planSearch}`.toLowerCase();
+          item._search = `${nim} ${nama} ${judul} ${item.tahunMasuk} ${item.p1} ${item.p2} ${stageSearch} ${isWisuda ? "siap wisuda" : "belum siap wisuda aktif"} ${planSearch}`.toLowerCase();
 
           rows.push(item);
           byNim.set(nim, item);
           addLecturer(item.p1, true, isWisuda);
           addLecturer(item.p2, false, isWisuda);
         }
+
+        // Pastikan master array selalu terurut naik berdasarkan NIM
+        rows.sort(compareByNim);
 
         state.rows = rows;
         state.byNim = byNim;
@@ -1060,13 +1102,15 @@
       function getFilteredRows() {
         const q = state.query.toLowerCase();
         const phaseLow = state.phase.toLowerCase();
-        return state.rows.filter((r) =>
-          (!state.lecturer || r.p1 === state.lecturer || r.p2 === state.lecturer) &&
-          (!phaseLow || r.nextPhaseLow === phaseLow) &&
-          (!state.status || (state.status === "wisuda" ? r.isWisuda : !r.isWisuda)) &&
-          (!state.cohort || r.tahunMasuk === state.cohort) &&
-          (!q || r._search.includes(q))
-        );
+        return state.rows
+          .filter((r) =>
+            (!state.lecturer || r.p1 === state.lecturer || r.p2 === state.lecturer) &&
+            (!phaseLow || r.nextPhaseLow === phaseLow) &&
+            (!state.status || (state.status === "wisuda" ? r.isWisuda : !r.isWisuda)) &&
+            (!state.cohort || r.tahunMasuk === state.cohort) &&
+            (!q || r._search.includes(q))
+          )
+          .sort(compareByNim);
       }
 
       function getActiveLabels() {
@@ -1083,8 +1127,9 @@
       function renderTableHead() {
         dom.tableHead.innerHTML = `
           <th class="col-no px-3 py-3 text-center whitespace-nowrap">No</th>
-          <th class="col-nim px-3 py-3 whitespace-nowrap">NIM</th>
+          <th class="col-nim px-3 py-3 whitespace-nowrap" title="Selalu diurutkan berdasarkan NIM (naik)">NIM <span class="text-navy-500">↑</span></th>
           <th class="col-nama px-3.5 py-3">Nama Mahasiswa</th>
+          <th class="col-judul px-3.5 py-3">Judul Penelitian</th>
           <th class="col-p1 px-3 py-3">Pembimbing 1</th>
           <th class="col-p2 px-3 py-3">Pembimbing 2</th>
           <th class="col-smt px-3 py-3 text-center whitespace-nowrap">Smt</th>
@@ -1422,18 +1467,22 @@
         renderActiveFilters();
 
         if (!state.rows.length) {
-          dom.tableBody.innerHTML = `<tr><td colspan="9" class="px-6 py-12 text-center text-sm text-canvas-500">Belum ada data mahasiswa yang dapat ditampilkan.</td></tr>`;
+          dom.tableBody.innerHTML = `<tr><td colspan="10" class="px-6 py-12 text-center text-sm text-canvas-500">Belum ada data mahasiswa yang dapat ditampilkan.</td></tr>`;
           return;
         }
 
         if (!filtered.length) {
-          dom.tableBody.innerHTML = `<tr><td colspan="9" class="px-6 py-12 text-center text-sm text-canvas-500">Tidak ada mahasiswa yang sesuai dengan filter atau pencarian saat ini.</td></tr>`;
+          dom.tableBody.innerHTML = `<tr><td colspan="10" class="px-6 py-12 text-center text-sm text-canvas-500">Tidak ada mahasiswa yang sesuai dengan filter atau pencarian saat ini.</td></tr>`;
           return;
         }
 
         dom.tableBody.innerHTML = filtered.map((r, idx) => {
           const rencanaHtml = r.plans.length
             ? `<div class="space-y-1 text-xs leading-snug">${r.plans.map((p) => `<div><span class="font-semibold text-navy-700">${esc(p.label)}:</span> <span class="text-canvas-700">${esc(p.detail)}</span></div>`).join("")}</div>`
+            : "";
+
+          const judulHtml = r.judul
+            ? `<div class="text-xs text-canvas-800 leading-snug">${esc(r.judul)}</div>`
             : "";
 
           const statusBadge = r.isWisuda
@@ -1455,11 +1504,12 @@
                   ${statusBadge}
                 </div>
               </td>
+              <td class="px-3.5 py-3 align-top min-w-[200px] max-w-[320px]">${judulHtml}</td>
               <td class="px-3 py-3 text-xs text-canvas-700 align-top">${esc(r.p1 || "-")}</td>
               <td class="px-3 py-3 text-xs text-canvas-700 align-top">${esc(r.p2 || "-")}</td>
               <td class="px-3 py-3 text-center align-top">${smtBadge}</td>
               <td class="px-3.5 py-3 text-xs whitespace-nowrap align-top space-y-0.5">${buildKetercapaianHtml(r.stages)}</td>
-              <td class="px-3.5 py-3 align-top min-w-[170px]">${rencanaHtml}</td>
+              <td class="px-3.5 py-3 align-top min-w-[160px]">${rencanaHtml}</td>
               <td class="print-only-col kendala-cell px-3.5 py-3 text-xs text-canvas-800 align-top"></td>
             </tr>
           `;
@@ -1487,27 +1537,27 @@
         renderAll();
       }
 
-      // Ringkasan WhatsApp (tanpa Langkah Selanjutnya, tanpa Tenggat Normal, tanpa Kendala)
+      // Ringkasan WhatsApp (menyertakan Judul Penelitian, tanpa Langkah Selanjutnya / Tenggat Normal / Kendala)
       function buildWaText(student) {
         const lines = [
           `*RINGKASAN PROGRES STUDI*`,
           `Nama : ${student.nama}`,
-          `NIM : ${student.nim}`,
-          student.tahunMasuk ? `Angkatan : ${student.tahunMasuk}` : "",
-          `Semester Berjalan : ${student.semester}`,
-          `Pembimbing 1 : ${student.p1 || "-"}`,
-          `Pembimbing 2 : ${student.p2 || "-"}`,
-          student.isWisuda ? `Status : Siap Wisuda` : "",
-          ``,
-          `*Ketercapaian:*`,
-          buildKetercapaianPlain(student.stages)
-        ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === "") && line !== undefined);
+          `NIM : ${student.nim}`
+        ];
+        if (student.tahunMasuk) lines.push(`Angkatan : ${student.tahunMasuk}`);
+        if (student.judul) lines.push(`Judul Penelitian : ${student.judul}`);
+        lines.push(`Semester Berjalan : ${student.semester}`);
+        lines.push(`Pembimbing 1 : ${student.p1 || "-"}`);
+        lines.push(`Pembimbing 2 : ${student.p2 || "-"}`);
+        if (student.isWisuda) lines.push(`Status : Siap Wisuda`);
+
+        lines.push("", "*Ketercapaian:*", buildKetercapaianPlain(student.stages));
 
         if (student.plans.length) {
           lines.push("", "*Rencana:*");
           for (const p of student.plans) lines.push(`- ${p.label}: ${p.detail}`);
         }
-        return lines.filter((l, i) => !(l === "" && i === 0)).join("\n");
+        return lines.join("\n");
       }
 
       function renderModalBody() {
@@ -1548,6 +1598,13 @@
               <div class="font-bold mt-0.5 ${s.isWisuda ? "text-sage-700" : "text-navy-800"}">
                 ${s.isWisuda ? "Siap Wisuda" : "Belum Siap Wisuda"}
               </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-2">Judul Penelitian</h4>
+            <div class="bg-navy-50/50 rounded-2xl p-4 border border-navy-100 text-sm text-navy-900 leading-relaxed">
+              ${s.judul ? esc(s.judul) : `<span class="text-xs text-canvas-500 italic">Belum ada judul penelitian tercatat.</span>`}
             </div>
           </div>
 
@@ -1683,7 +1740,7 @@
             setNotice(`Gagal memperbarui data terbaru dari Google Sheets (${err.message}). Menampilkan data tersimpan terakhir.`);
           } else {
             dom.syncStatus.textContent = "Gagal memuat data";
-            dom.tableBody.innerHTML = `<tr><td colspan="9" class="px-6 py-12 text-center text-sm text-roseSoft-700">Gagal mengambil data dari spreadsheet.</td></tr>`;
+            dom.tableBody.innerHTML = `<tr><td colspan="10" class="px-6 py-12 text-center text-sm text-roseSoft-700">Gagal mengambil data dari spreadsheet.</td></tr>`;
             setNotice(`Tidak dapat memuat CSV dari Google Sheets: ${err.message}`);
           }
         }
